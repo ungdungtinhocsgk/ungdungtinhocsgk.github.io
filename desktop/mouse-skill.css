@@ -1,20 +1,31 @@
 .mouse-skill-page {
   --retro-silver: #c9cbd1;
   --retro-raised: inset 1px 1px #fff, inset -1px -1px #353943, inset -2px -2px #848895;
-  --retro-sunken: inset 1px 1px #4a505e, inset -1px -1px #fff;
+  --frame-gap: clamp(4px, 1.8vmin, 18px);
+  display: grid;
+  place-items: center;
+  padding: var(--frame-gap);
+  background: #090a0e;
+}
+
+.mouse-skill-page :is(.desktop-header, .window-taskbar, .app-directory, .mouse-tool-intro, .reference-profiles, .mouse-tool-notes) {
+  display: none;
 }
 
 .mouse-skill-page .app-window {
-  grid-template-columns: minmax(0, 1fr);
-  width: min(calc(100% - 26px), 790px);
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  width: min(100%, 940px);
+  height: min(820px, calc(100dvh - var(--frame-gap) * 2));
+  margin: 0;
   padding: 4px;
   border-color: #303745;
   background: var(--retro-silver);
-  box-shadow: var(--retro-raised), 7px 9px 0 #09142f74;
+  box-shadow: var(--retro-raised);
 }
 
 .mouse-skill-page .app-window-title {
-  min-height: 32px;
+  min-height: 30px;
   padding: 3px 4px 3px 7px;
   border: 0;
   color: #fff;
@@ -30,7 +41,8 @@
 }
 
 .mouse-skill-page .window-close-link,
-.mouse-skill-page .mouse-lesson-frame :is(.tool-shell, .mouse-lesson-heading) button {
+.mouse-lesson-frame button,
+.mouse-book-help summary {
   color: #1f2330;
   background: var(--retro-silver);
   border: 1px solid #737983;
@@ -45,110 +57,253 @@
 }
 
 .mouse-skill-page .window-close-link:hover,
-.mouse-skill-page .mouse-lesson-frame :is(.tool-shell, .mouse-lesson-heading) button:hover:not(:disabled) {
+.mouse-lesson-frame button:hover:not(:disabled),
+.mouse-book-help summary:hover {
   background: #e4e5e9;
 }
 
-.mouse-skill-page .mouse-lesson-frame button:active:not(:disabled) {
-  box-shadow: var(--retro-sunken);
-}
-
-.mouse-skill-page .app-directory { display: none; }
-
 .mouse-skill-page .app-window-content {
+  min-height: 0;
+  padding: 3px 0 0;
   background: var(--retro-silver);
-  padding: 5px 7px 9px;
   color: #252a36;
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .mouse-skill-page .mouse-lesson-frame {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 0;
   background: var(--retro-silver);
   color: #222631;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.35;
 }
 
-.mouse-skill-page .mouse-lesson-heading {
-  justify-content: space-between;
-  gap: 5px;
-  padding: 4px 3px 7px;
-  border-bottom: 1px solid #7c818b;
-  box-shadow: 0 1px #fff;
+.mouse-lesson-frame:fullscreen,
+.mouse-lesson-frame.mouse-expanded {
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  overflow: hidden;
 }
 
-.mouse-book-shortcuts {
+.mouse-lesson-frame.mouse-expanded:not(:fullscreen) {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+.app-window-content .mouse-book-header {
+  display: grid;
+  gap: 3px;
+}
+
+.mouse-book-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  align-items: center;
+  gap: 4px;
 }
 
-.mouse-skill-page .mouse-lesson-frame .tool-shell {
-  padding: clamp(7px, 1.8vw, 12px);
-  border: 0;
-  background: transparent;
+.mouse-lesson-frame button,
+.mouse-book-help summary {
+  min-height: 29px;
+  padding: 4px 8px;
+  font-size: inherit;
 }
 
-.mouse-skill-page .mouse-lesson-frame fieldset {
-  padding: 3px 9px 7px;
-  margin-bottom: 7px;
-  border: 1px solid #777e8c;
-  box-shadow: inset 1px 1px #fff;
+.mouse-lesson-frame button:disabled { opacity: .64; cursor: default; }
+
+.mouse-book-help {
+  position: relative;
+  margin-left: auto;
 }
 
-.mouse-skill-page .mouse-lesson-frame legend { font-weight: 650; }
-.mouse-skill-page .mouse-lesson-frame fieldset p { margin: 0; }
-.mouse-skill-page .mouse-lesson-frame .tool-toolbar { gap: 6px; }
-.mouse-skill-page .mouse-lesson-frame button { min-height: 33px; padding: 4px 10px; }
-.mouse-skill-page .mouse-lesson-frame [role="status"] { margin-block: 7px; }
+.mouse-book-help summary { cursor: pointer; }
 
-.mouse-skill-page .mouse-book-board {
-  margin-inline: auto;
-  padding: 2px;
+.mouse-book-help-content {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 4px);
+  right: 0;
+  width: min(290px, calc(100vw - 30px));
+  max-height: min(250px, calc(100dvh - 95px));
+  overflow: auto;
+  padding: 8px;
+  background: #ebecef;
+  box-shadow: var(--retro-raised);
+}
+
+.mouse-book-help-content p { margin: 0 0 6px; }
+
+.mouse-book-instruction {
+  margin: 0;
+  padding: 3px 5px 5px;
+}
+
+.mouse-lesson-frame .mouse-book-board {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
   border-radius: 0;
   outline: none;
-  box-shadow: var(--retro-sunken);
-  background: #fcfbf2;
+  background: #000;
+  color: #f3f3f7;
 }
 
-.mouse-skill-page .mouse-book-board .mouse-target {
-  fill: #397c94;
-  stroke: #17374d;
+.mouse-lesson-frame .mouse-book-board svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.mouse-book-board svg:focus-visible {
+  outline: 1px solid #90aaf5;
+  outline-offset: -1px;
+}
+
+.mouse-lesson-frame .mouse-book-board .mouse-target {
+  fill: #df74ff;
+  stroke: none;
+}
+
+.mouse-book-board[data-lesson="mouse-click"] .mouse-target { fill: #71e3ee; }
+.mouse-book-board[data-lesson="mouse-double"] .mouse-target { fill: #ffd66e; }
+.mouse-book-board[data-lesson="mouse-right"] .mouse-target { fill: #ff818a; }
+.mouse-book-board .mouse-success { fill: #96f1b7; }
+.mouse-book-board .mouse-folder { fill: #dde7f2; stroke: #6893c1; }
+.mouse-book-board .mouse-drop-content {
+  fill: #f4f9ff;
+  stroke: #9fbade;
+  transition: fill 100ms ease-out, stroke 100ms ease-out;
+}
+
+.mouse-book-board [data-drop-state="active"] .mouse-drop-content {
+  fill: #e4edff;
+  stroke: #5d88d4;
+  stroke-dasharray: 6 4;
+}
+
+.mouse-book-board [data-drop-state="ready"] .mouse-drop-content {
+  fill: #bbecd0;
+  stroke: #237d52;
+  stroke-width: 3px;
+}
+
+.mouse-drop-hint { fill: #344c68; }
+.mouse-file-caption {
+  fill: #f5f6fc;
+  stroke: #20253a;
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  font-size: 13px;
+}
+.mouse-file-origin { fill: #252539; stroke: #9e9db5; stroke-dasharray: 3 3; }
+.mouse-book-board svg[data-dragging="true"] { cursor: grabbing; }
+
+.mouse-file-icon {
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: scale 100ms ease-out;
+}
+
+.mouse-book-board [data-object][data-dragging="true"] .mouse-file-icon {
+  scale: 1.1;
+  filter: drop-shadow(0 0 4px #b0baff);
+}
+
+.mouse-drop-effect {
+  animation: mouse-drop-confirm 340ms ease-out both;
+}
+
+.mouse-drop-effect circle { fill: #183c2a; stroke: #b8ffcc; stroke-width: 2px; }
+.mouse-drop-effect path { fill: none; stroke: #b8ffcc; stroke-width: 3px; }
+
+@keyframes mouse-drop-confirm {
+  0% { opacity: 0; }
+  20%, 65% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 .mouse-book-prompt {
   position: absolute;
-  inset: 2px;
+  inset: 1px;
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 9px;
-  padding: 14px;
+  gap: clamp(3px, 1.1dvh, 9px);
+  padding: 8px;
   pointer-events: none;
   text-align: center;
 }
 
 .mouse-book-prompt strong {
-  color: #173b71;
-  font-size: clamp(17px, 3vw, 24px);
+  color: #fff;
+  font-size: clamp(16px, 3vw, 24px);
 }
 
 .mouse-book-prompt span {
-  max-width: 35ch;
-  color: #404b64;
+  max-width: 38ch;
+  color: #d8dbe8;
   font-size: 13px;
 }
 
-.mouse-skill-page :is(.mouse-book-instructions, .reference-profiles) {
-  margin-top: 5px;
-  padding: 5px 8px;
-  background: #e7e8eb;
-  box-shadow: var(--retro-sunken);
+.mouse-book-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: auto;
 }
 
-.mouse-skill-page .mouse-tool-intro p { margin-block: 7px; }
-
-@media (max-width: 540px) {
-  .mouse-skill-page .app-window-content { padding-inline: 4px; }
-  .mouse-skill-page .mouse-lesson-frame button { min-height: 38px; }
+.mouse-book-feedback {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 3px 6px;
+  color: #f5f5f8;
+  background: #121323;
+  text-align: center;
+  pointer-events: none;
 }
+
+.mouse-book-feedback:empty { display: none; }
+
+.mouse-book-hud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 2px 0 0;
+  border: 1px solid #8e929e;
+  background: #d7d9de;
+  color: #252641;
+}
+
+.mouse-book-hud div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1px 7px;
+  padding: 4px;
+}
+
+.mouse-book-hud div + div { border-left: 1px solid #a2a6b3; }
+
+.mouse-book-hud dt,
+.mouse-book-hud dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.mouse-book-hud dt { font-size: 12px; }
+.mouse-book-hud dd { color: #203978; font-weight: 700; font-variant-numeric: tabular-nums; }
