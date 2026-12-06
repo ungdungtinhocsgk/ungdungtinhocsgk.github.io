@@ -140,8 +140,10 @@
 
     <nav id="start-panel" class="start-panel" aria-label="Bắt đầu" hidden>
       <strong>Công cụ Tin học</strong>
-      <button type="button" data-open="ung-dung"><i class="icon" data-icon="folder" aria-hidden="true"></i>Ứng dụng</button>
-      <button type="button" data-open="tin-hoc-lop-3"><i class="icon" data-icon="folder" aria-hidden="true"></i>Tin học lớp 3</button>
+      <div class="start-folders">
+        <button type="button" data-open="ung-dung"><span class="folder-art" aria-hidden="true"><i class="icon" data-icon="grid"></i></span>Ứng dụng</button>
+        <button type="button" data-open="tin-hoc-lop-3"><span class="folder-art folder-art--school" aria-hidden="true"><i class="icon" data-icon="book"></i></span>Tin học lớp 3</button>
+      </div>
       <a href="/huong-dan/"><i class="icon" data-icon="book" aria-hidden="true"></i>Hướng dẫn</a>
       <a href="/tien-do/"><i class="icon" data-icon="chart" aria-hidden="true"></i>Tiến độ</a>
       <a href="/ve-du-an/"><i class="icon" data-icon="info" aria-hidden="true"></i>Về dự án</a>
@@ -149,7 +151,7 @@
 
     <footer class="taskbar">
       <button id="start-button" class="start-button" type="button" aria-label="Bắt đầu" aria-controls="start-panel" aria-expanded="false">
-        <span class="start-mark" aria-hidden="true"></span><span class="start-label">Bắt đầu</span>
+        <i class="icon start-mark" data-icon="grid" aria-hidden="true"></i><span class="start-label">Bắt đầu</span>
       </button>
       <nav class="taskbar-icons" aria-label="Lối tắt trên thanh tác vụ">
         <button class="task-icon" type="button" id="task-folder" aria-label="Trình quản lý tệp" title="Trình quản lý tệp" aria-controls="explorer" aria-expanded="true">

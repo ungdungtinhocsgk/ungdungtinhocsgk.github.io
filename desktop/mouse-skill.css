@@ -1,0 +1,127 @@
+.mouse-skill-page {
+  --retro-silver: #c9cbd1;
+  --retro-raised: inset 1px 1px #fff, inset -1px -1px #353943, inset -2px -2px #848895;
+  --retro-sunken: inset 1px 1px #4a505e, inset -1px -1px #fff;
+}
+
+.mouse-skill-page .app-window {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(calc(100% - 26px), 790px);
+  padding: 4px;
+  border-color: #303745;
+  background: var(--retro-silver);
+  box-shadow: var(--retro-raised), 7px 9px 0 #09142f74;
+}
+
+.mouse-skill-page .app-window-title {
+  min-height: 32px;
+  padding: 3px 4px 3px 7px;
+  border: 0;
+  color: #fff;
+  background: linear-gradient(100deg, #101b67, #2859a6);
+}
+
+.mouse-skill-page h1 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  letter-spacing: .01em;
+}
+
+.mouse-skill-page .window-close-link,
+.mouse-skill-page .mouse-lesson-frame :is(.tool-shell, .mouse-lesson-heading) button {
+  color: #1f2330;
+  background: var(--retro-silver);
+  border: 1px solid #737983;
+  border-radius: 0;
+  box-shadow: var(--retro-raised);
+}
+
+.mouse-skill-page .window-close-link {
+  --icon-size: 14px;
+  width: 24px;
+  height: 23px;
+}
+
+.mouse-skill-page .window-close-link:hover,
+.mouse-skill-page .mouse-lesson-frame :is(.tool-shell, .mouse-lesson-heading) button:hover:not(:disabled) {
+  background: #e4e5e9;
+}
+
+.mouse-skill-page .mouse-lesson-frame button:active:not(:disabled) {
+  box-shadow: var(--retro-sunken);
+}
+
+.mouse-skill-page .app-directory { display: none; }
+
+.mouse-skill-page .app-window-content {
+  background: var(--retro-silver);
+  padding: 5px 7px 9px;
+  color: #252a36;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.mouse-skill-page .mouse-lesson-frame {
+  background: var(--retro-silver);
+  color: #222631;
+  font-size: 14px;
+}
+
+.mouse-skill-page .mouse-lesson-heading {
+  justify-content: flex-end;
+  padding: 4px 3px 7px;
+  border-bottom: 1px solid #7c818b;
+  box-shadow: 0 1px #fff;
+}
+
+.mouse-skill-page .mouse-lesson-heading h3 { display: none; }
+.mouse-skill-page .mouse-lesson-frame:fullscreen .mouse-lesson-heading h3 { display: block; }
+
+.mouse-skill-page .mouse-lesson-frame .tool-shell {
+  padding: clamp(7px, 1.8vw, 12px);
+  border: 0;
+  background: transparent;
+}
+
+.mouse-skill-page .mouse-lesson-frame fieldset {
+  padding: 3px 9px 7px;
+  margin-bottom: 7px;
+  border: 1px solid #777e8c;
+  box-shadow: inset 1px 1px #fff;
+}
+
+.mouse-skill-page .mouse-lesson-frame legend { font-weight: 650; }
+.mouse-skill-page .mouse-lesson-frame fieldset p { margin: 0; }
+.mouse-skill-page .mouse-lesson-frame .tool-toolbar { gap: 6px; }
+.mouse-skill-page .mouse-lesson-frame button { min-height: 33px; padding: 4px 10px; }
+.mouse-skill-page .mouse-lesson-frame [role="status"] { margin-block: 7px; }
+
+.mouse-skill-page .mouse-book-board {
+  margin-inline: auto;
+  padding: 2px;
+  border-radius: 0;
+  outline: none;
+  box-shadow: var(--retro-sunken);
+  background: #fcfbf2;
+}
+
+.mouse-skill-page .mouse-book-board .mouse-target {
+  fill: #397c94;
+  stroke: #17374d;
+}
+
+.mouse-skill-page :is(.mouse-book-instructions, .reference-profiles) {
+  margin-top: 5px;
+  padding: 5px 8px;
+  background: #e7e8eb;
+  box-shadow: var(--retro-sunken);
+}
+
+.mouse-skill-page .mouse-tool-intro p { margin-block: 7px; }
+
+@media (max-width: 540px) {
+  .mouse-skill-page .app-window-content { padding-inline: 4px; }
+  .mouse-skill-page .mouse-lesson-frame button { min-height: 38px; }
+}

@@ -1,10 +1,9 @@
 :root {
-  --background: #edf2e8;
-  --text: #203134;
+  --background: #eef3fb;
+  --text: #202c40;
   --primary: #2457a3;
   --success: #18794e;
   --error: #b42318;
-  --taskbar-height: 59px;
 }
 
 .window-page {
@@ -23,10 +22,9 @@
   display: grid;
   width: min(calc(100% - 48px), 880px);
   margin: 13px auto;
-  padding: 4px;
-  border: 1px solid #223f39;
-  background: var(--surface);
-  box-shadow: inset 1px 1px #fff, inset 2px 2px #eef1e9, inset -2px -2px #82928a, 5px 7px 0 #09373572;
+  border: 1px solid #5b9be4;
+  background: var(--paper);
+  box-shadow: 0 20px 60px #04112c73;
 }
 
 .app-window--tool {
@@ -40,12 +38,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 5px 6px 5px 12px;
+  padding-inline-start: 14px;
   min-height: 42px;
-  margin-bottom: 4px;
-  color: #f9fcff;
-  background: linear-gradient(102deg, #20375e, #2f5f87);
-  border: 1px solid #1f4364;
+  border-bottom: 1px solid var(--line);
 }
 
 .app-window-title h1 {
@@ -59,50 +54,43 @@
   display: grid;
   flex: 0 0 auto;
   place-items: center;
-  width: 30px;
-  height: 28px;
-  border: 1px solid #687e79;
-  color: #263d3c;
-  background: #e5e9e0;
-  box-shadow: inset 1px 1px #fff, inset -1px -1px #99a99f;
+  width: 43px;
+  height: 41px;
+  color: #24354b;
 }
 
-.window-close-link:hover { background: #f2d2c9; color: #682f29; }
+.window-close-link:hover { background: #ab283b; color: #fff; }
 
 .app-directory {
   display: grid;
   align-content: start;
   gap: 3px;
-  border: 1px solid #aebfb2;
-  border-right: 0;
+  border-right: 1px solid var(--line);
   padding: 12px 8px;
-  background: #edf2e8;
+  background: #f5f7fb;
   font-size: 13px;
 }
 
 .app-directory a {
   display: block;
   padding: 7px 8px;
-  border: 1px solid transparent;
   line-height: 1.35;
 }
 
 .app-directory a:hover,
 .app-directory [aria-current="page"] {
-  border-color: #b6cdb9;
-  background: #d8e8d9;
-  color: #134e43;
+  background: var(--accent-tint);
+  color: #184b86;
 }
 
 .app-directory [aria-current="page"] {
-  box-shadow: inset 2px 0 #367858;
+  box-shadow: inset 2px 0 var(--accent);
   font-weight: 650;
 }
 
 .app-window-content {
   min-width: 0;
   padding: clamp(14px, 3vw, 28px);
-  border: 1px solid #aebfb2;
   background: var(--paper);
   overflow-wrap: anywhere;
 }
@@ -121,24 +109,22 @@
 .app-window-content :is(fieldset, .tool-toolbar) select { min-height: 2rem; max-width: 100%; }
 
 .tool-shell {
-  border: 1px solid #aebfb2;
-  box-shadow: inset 1px 1px #fff, 2px 2px #637d742b;
+  border: 1px solid var(--line);
 }
 
 .app-window-content .tool-shell {
   border-radius: 0;
-  background: #f5f8f0;
+  background: #f7f9fd;
 }
 
 .app-window-content .tool-shell :is(fieldset, dialog) { border-radius: 0; }
 .app-window-content .tool-shell button:not(.blocks-card) {
-  color: #263d3c;
-  background: #e8eee3;
-  border: 1px solid #8c9b91;
+  color: #263950;
+  background: #e7eef9;
+  border: 1px solid #9bb1ce;
   border-radius: 0;
-  box-shadow: var(--raised);
 }
-.app-window-content .tool-shell button:not(.blocks-card):hover:not(:disabled) { background: #dcebdd; }
+.app-window-content .tool-shell button:not(.blocks-card):hover:not(:disabled) { background: #d5e5fb; }
 .app-window-content .tool-shell button:disabled { opacity: .65; }
 
 .window-taskbar {
@@ -147,12 +133,12 @@
   inset: auto 0 0;
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 8px;
   height: var(--taskbar-height);
-  padding: 7px 15px;
-  border-top: 1px solid #fcfffa;
-  box-shadow: 0 -1px #607c76, inset 0 1px #eef3eb;
-  background: var(--surface);
+  padding: 0 14px 0 0;
+  border-top: 1px solid #ffffff26;
+  color: var(--taskbar-ink);
+  background: var(--taskbar-bg);
   font-size: 13px;
 }
 
@@ -161,30 +147,25 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 37px;
-  padding: 4px 8px;
+  min-height: calc(var(--taskbar-height) - 1px);
+  padding: 4px 11px;
   white-space: nowrap;
 }
 
 .taskbar-home {
-  border: 1px solid #8c9b91;
-  background: #e9eee4;
-  box-shadow: var(--raised);
   font-weight: 700;
 }
 
 .taskbar-home:hover, .window-taskbar nav a:hover, .window-taskbar [aria-current="page"] {
-  background: #cbd9cc;
-  box-shadow: var(--inset);
+  background: var(--taskbar-hover);
 }
+
+.window-taskbar [aria-current="page"] { box-shadow: inset 0 -2px #8cc5ff; }
 
 .window-taskbar nav {
   display: flex;
   align-items: center;
-  gap: 3px;
-  padding-left: 9px;
-  border-left: 1px solid #a3b2a7;
-  box-shadow: -1px 0 #f8fbf7;
+  gap: 2px;
 }
 
 @media (max-width: 760px) {
@@ -195,14 +176,14 @@
     display: flex;
     overflow-x: auto;
     padding: 5px;
-    border-right: 1px solid #aebfb2;
-    border-bottom: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 
   .app-directory a { white-space: nowrap; }
-  .app-directory [aria-current="page"] { box-shadow: inset 0 -2px #367858; }
-  .window-taskbar { padding-inline: 9px; gap: 8px; }
-  .window-taskbar nav { gap: 1px; padding-left: 4px; }
+  .app-directory [aria-current="page"] { box-shadow: inset 0 -2px var(--accent); }
+  .window-taskbar { padding-inline-end: 6px; gap: 5px; }
+  .window-taskbar nav { gap: 1px; }
   .window-taskbar nav a { width: 34px; padding: 2px; }
   .window-taskbar nav a span { display: none; }
 }
