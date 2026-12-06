@@ -70,14 +70,18 @@
 }
 
 .mouse-skill-page .mouse-lesson-heading {
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: 5px;
   padding: 4px 3px 7px;
   border-bottom: 1px solid #7c818b;
   box-shadow: 0 1px #fff;
 }
 
-.mouse-skill-page .mouse-lesson-heading h3 { display: none; }
-.mouse-skill-page .mouse-lesson-frame:fullscreen .mouse-lesson-heading h3 { display: block; }
+.mouse-book-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
 
 .mouse-skill-page .mouse-lesson-frame .tool-shell {
   padding: clamp(7px, 1.8vw, 12px);
@@ -110,6 +114,29 @@
 .mouse-skill-page .mouse-book-board .mouse-target {
   fill: #397c94;
   stroke: #17374d;
+}
+
+.mouse-book-prompt {
+  position: absolute;
+  inset: 2px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 9px;
+  padding: 14px;
+  pointer-events: none;
+  text-align: center;
+}
+
+.mouse-book-prompt strong {
+  color: #173b71;
+  font-size: clamp(17px, 3vw, 24px);
+}
+
+.mouse-book-prompt span {
+  max-width: 35ch;
+  color: #404b64;
+  font-size: 13px;
 }
 
 .mouse-skill-page :is(.mouse-book-instructions, .reference-profiles) {
