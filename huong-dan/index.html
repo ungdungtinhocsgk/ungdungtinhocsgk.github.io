@@ -1,34 +1,17 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Hướng dẫn sử dụng</title><meta name="description" content="Cách chọn bài, sử dụng thiết bị và lưu kết quả tự luyện."><link rel="canonical" href="https://ungdungtinhocsgk.github.io/huong-dan/"><script>
-      try {
-        if (localStorage.getItem('tin-hoc-web:appearance') === 'classic') {
-          document.documentElement.dataset.appearance = 'classic';
-        }
-      } catch {
-        // The switch remains usable when storage is unavailable.
-      }
-    </script><link rel="stylesheet" href="/_astro/BaseLayout.CWkH8VG-.css"></head><body><header><a href="/">Công cụ Tin học</a><nav aria-label="Điều hướng chính"><a href="/huong-dan/">Hướng dẫn</a><a href="/tien-do/">Tiến độ</a><a href="/ve-du-an/">Về dự án</a></nav><div class="appearance-switch" role="group" aria-label="Chọn giao diện" hidden><button type="button" data-appearance-option="classic" aria-pressed="false">Giao diện cũ</button><button type="button" data-appearance-option="modern" aria-pressed="true">Giao diện mới</button></div></header><main><h1>Hướng dẫn sử dụng</h1><h2>Chọn và chia sẻ bài</h2><p>Mở một công cụ từ trang chủ, chọn bài hoặc mức độ rồi bấm Bắt đầu hoặc Khám phá. Giáo viên có thể chọn bài và dùng nút Sao chép link bài này để gửi cấu hình luyện tập. Học sinh vẫn có thể thay đổi lựa chọn.</p><h2>Thiết bị và bàn phím</h2><ul><li>Dùng chuột hoặc trackpad để luyện đủ năm thao tác. Trên màn hình chạm, chọn Luyện chạm để tập chạm và kéo thả.</li><li>Dùng bàn phím vật lý cho bài Hàng phím và Từ rơi. Bật bộ gõ Telex hoặc VNI của máy khi luyện văn bản tiếng Việt.</li><li>Có thể dùng Tab để đến các điều khiển, Enter hoặc Space để lật thẻ, nối cạnh và chọn que qua danh sách hỗ trợ.</li><li>Luyện chuột và tìm điểm khác nhau cần quan sát vùng vẽ. Hướng dẫn, cài đặt và kết quả vẫn đọc được bằng bàn phím.</li></ul><h2>Tạm dừng và lưu kết quả</h2><p>Khi chuyển tab hoặc cửa sổ, lượt đang làm tạm dừng. Khi quay lại, bấm Tiếp tục. Tải lại trang đưa em về màn chọn bài. Mã nháp Logo và cấu hình hình học có thể được khôi phục trên cùng trình duyệt.</p><p>Xem các lượt đã lưu và xóa lịch sử trên máy dùng chung ở trang <a href="/tien-do/">Tiến độ</a>. Tải kết quả JSON nếu muốn giữ một bản riêng hoặc nếu trình duyệt chặn lưu trữ. Kết quả dùng để tự luyện.</p><a href="/">Về trang chủ</a></main><script>
-      (() => {
-        const root = document.documentElement;
-        const group = document.querySelector('.appearance-switch');
-        const buttons = group.querySelectorAll('button');
-        function apply(appearance) {
-          if (appearance === 'classic') root.dataset.appearance = 'classic';
-          else delete root.dataset.appearance;
-          for (const button of buttons) {
-            button.setAttribute('aria-pressed', String(button.dataset.appearanceOption === appearance));
-          }
-        }
-        apply(root.dataset.appearance ?? 'modern');
-        group.addEventListener('click', event => {
-          const appearance = event.target.closest('button')?.dataset.appearanceOption;
-          if (!appearance) return;
-          apply(appearance);
-          try {
-            localStorage.setItem('tin-hoc-web:appearance', appearance);
-          } catch {
-            // Keep the selection on this page.
-          }
-        });
-        group.hidden = false;
-      })();
-    </script></body></html>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Hướng dẫn sử dụng</title><meta name="description" content="Cách chọn bài, sử dụng thiết bị và lưu kết quả tự luyện."><link rel="canonical" href="https://ungdungtinhocsgk.github.io/huong-dan/"><link rel="stylesheet" href="/desktop/shell.css"><link rel="stylesheet" href="/desktop/window.css"></head><body class="window-page">
+<header class="desktop-header">
+  <a href="/"><span class="brand-icon" aria-hidden="true"><i class="icon" data-icon="monitor"></i></span>Công cụ Tin học</a>
+</header><main class="app-window" aria-labelledby="window-title">
+<div class="app-window-title"><h1 id="window-title">Hướng dẫn sử dụng</h1><a class="window-close-link" href="/" aria-label="Về màn hình máy tính" title="Về màn hình máy tính"><i class="icon" data-icon="close" aria-hidden="true"></i></a></div>
+<div class="app-window-content"><h2>Chọn và chia sẻ bài</h2><p>Mở một công cụ từ trang chủ, chọn bài hoặc mức độ rồi bấm Bắt đầu hoặc Khám phá. Giáo viên có thể chọn bài và dùng nút Sao chép link bài này để gửi cấu hình luyện tập. Học sinh vẫn có thể thay đổi lựa chọn.</p><h2>Thiết bị và bàn phím</h2><ul><li>Dùng chuột hoặc trackpad để luyện đủ năm thao tác. Trên màn hình chạm, chọn Luyện chạm để tập chạm và kéo thả.</li><li>Dùng bàn phím vật lý cho bài Hàng phím và Từ rơi. Bật bộ gõ Telex hoặc VNI của máy khi luyện văn bản tiếng Việt.</li><li>Có thể dùng Tab để đến các điều khiển, Enter hoặc Space để lật thẻ, nối cạnh và chọn que qua danh sách hỗ trợ.</li><li>Luyện chuột và tìm điểm khác nhau cần quan sát vùng vẽ. Hướng dẫn, cài đặt và kết quả vẫn đọc được bằng bàn phím.</li></ul><h2>Tạm dừng và lưu kết quả</h2><p>Khi chuyển tab hoặc cửa sổ, lượt đang làm tạm dừng. Khi quay lại, bấm Tiếp tục. Tải lại trang đưa em về màn chọn bài. Mã nháp Logo và cấu hình hình học có thể được khôi phục trên cùng trình duyệt.</p><p>Xem các lượt đã lưu và xóa lịch sử trên máy dùng chung ở trang <a href="/tien-do/">Tiến độ</a>. Tải kết quả JSON nếu muốn giữ một bản riêng hoặc nếu trình duyệt chặn lưu trữ. Kết quả dùng để tự luyện.</p></div></main>
+<footer class="window-taskbar">
+  <a class="taskbar-home" href="/#man-hinh"><span class="start-mark" aria-hidden="true"></span>Màn hình</a>
+  <nav aria-label="Lối tắt trên thanh tác vụ">
+    <a href="/#ung-dung" aria-label="Ứng dụng" title="Ứng dụng"><i class="icon" data-icon="folder" aria-hidden="true"></i><span>Ứng dụng</span></a>
+    <a href="/#tin-hoc-lop-3" aria-label="Tin học lớp 3" title="Tin học lớp 3"><i class="icon" data-icon="book" aria-hidden="true"></i><span>Tin học lớp 3</span></a>
+    <a href="/huong-dan/" aria-label="Hướng dẫn" title="Hướng dẫn" aria-current="page"><i class="icon" data-icon="info" aria-hidden="true"></i><span>Hướng dẫn</span></a>
+    <a href="/tien-do/" aria-label="Tiến độ" title="Tiến độ"><i class="icon" data-icon="chart" aria-hidden="true"></i><span>Tiến độ</span></a>
+    <a href="/ve-du-an/" aria-label="Về dự án" title="Về dự án"><i class="icon" data-icon="monitor" aria-hidden="true"></i><span>Về dự án</span></a>
+  </nav>
+</footer>
+</body></html>
