@@ -143,13 +143,8 @@ export function MouseBookDrag({ target, position, dragActive, dropReady }) {
         "data-dragging": dragActive,
         transform: "translate(" + (position.x - 16) + " " + (position.y - 20) + ")",
         children: [
-          jsxs("g", {
-            className: "mouse-file-icon",
-            children: [
-              jsx("path", { d: "M0 0h22l10 10v30H0Z M22 0v10h10", className: "mouse-object" }),
-              jsx("path", { d: "M7 18h18M7 25h18M7 32h12", stroke: "#63504b", strokeWidth: 2 }),
-            ],
-          }),
+          jsx("path", { d: "M0 0h22l10 10v30H0Z M22 0v10h10", className: "mouse-object" }),
+          jsx("path", { d: "M7 18h18M7 25h18M7 32h12", stroke: "#63504b", strokeWidth: 2 }),
           jsx("text", { x: 16, y: 57, textAnchor: "middle", className: "mouse-file-caption", children: "Notes.doc" }),
         ],
       }),

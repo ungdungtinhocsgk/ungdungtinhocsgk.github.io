@@ -209,17 +209,16 @@
   font-size: 13px;
 }
 .mouse-file-origin { fill: #252539; stroke: #9e9db5; stroke-dasharray: 3 3; }
-.mouse-book-board svg[data-dragging="true"] { cursor: grabbing; }
-
-.mouse-file-icon {
-  transform-origin: center;
-  transform-box: fill-box;
-  transition: scale 100ms ease-out;
+.mouse-book-board[data-lesson="mouse-drag"] {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-.mouse-book-board [data-object][data-dragging="true"] .mouse-file-icon {
-  scale: 1.1;
-  filter: drop-shadow(0 0 4px #b0baff);
+.mouse-book-board svg[data-dragging="true"] { cursor: grabbing; }
+
+.mouse-book-board [data-object][data-dragging="true"] .mouse-object {
+  fill: #ffdf9e;
+  stroke: #9bb8fe;
 }
 
 .mouse-drop-effect {
