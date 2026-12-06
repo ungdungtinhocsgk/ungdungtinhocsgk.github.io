@@ -200,6 +200,10 @@
 }
 
 .mouse-drop-hint { fill: #344c68; }
+.mouse-drop-ready,
+.mouse-book-board [data-drop-state="ready"] .mouse-drop-idle,
+.mouse-book-board [data-drop-state="active"] .mouse-drop-idle { display: none; }
+.mouse-book-board [data-drop-state="ready"] .mouse-drop-ready { display: inline; }
 .mouse-file-caption {
   fill: #f5f6fc;
   stroke: #20253a;
@@ -208,7 +212,7 @@
   paint-order: stroke fill;
   font-size: 13px;
 }
-.mouse-file-origin { fill: #252539; stroke: #9e9db5; stroke-dasharray: 3 3; }
+.mouse-file-origin { display: none; fill: #252539; stroke: #9e9db5; stroke-dasharray: 3 3; }
 .mouse-book-board[data-lesson="mouse-drag"] {
   -webkit-user-select: none;
   user-select: none;
@@ -216,7 +220,8 @@
 
 .mouse-book-board svg[data-dragging="true"] { cursor: grabbing; }
 
-.mouse-book-board [data-object][data-dragging="true"] .mouse-object {
+.mouse-book-board svg[data-dragging="true"] .mouse-file-origin { display: inline; }
+.mouse-book-board svg[data-dragging="true"] .mouse-object {
   fill: #ffdf9e;
   stroke: #9bb8fe;
 }

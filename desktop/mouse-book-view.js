@@ -115,32 +115,30 @@ export function MouseBookView({
   });
 }
 
-export function MouseBookDrag({ target, position, dragActive, dropReady }) {
+export function MouseBookDrag({ target, position }) {
   const { dropRect, sourceRect } = target;
-  const folderState = dropReady ? "ready" : dragActive ? "active" : "waiting";
   return jsxs("g", {
     children: [
       jsxs("g", {
-        "data-drop-state": folderState,
+        "data-drop-state": "waiting",
         transform: "translate(" + (dropRect.x - 8) + " " + (dropRect.y - 40) + ")",
         children: [
           jsx("rect", { width: 200, height: 160, rx: 5, className: "mouse-folder" }),
           jsx("text", { x: 12, y: 26, fontSize: 14, children: "My Documents" }),
           jsx("rect", { "data-target": target.id, x: 8, y: 40, width: 184, height: 112, rx: 3, className: "mouse-drop-content" }),
-          !dragActive && jsx("text", {
-            x: 100, y: 100, fontSize: 13, textAnchor: "middle", className: "mouse-drop-hint",
+          jsx("text", {
+            x: 100, y: 100, fontSize: 13, textAnchor: "middle", className: "mouse-drop-hint mouse-drop-idle",
             children: "Thả tệp vào đây",
           }),
-          dropReady && jsx("text", {
-            x: 188, y: 26, fontSize: 13, textAnchor: "end", className: "mouse-drop-hint",
+          jsx("text", {
+            x: 188, y: 26, fontSize: 13, textAnchor: "end", className: "mouse-drop-hint mouse-drop-ready",
             children: "Thả ngay",
           }),
         ],
       }),
-      dragActive && jsx("rect", { ...sourceRect, rx: 2, className: "mouse-file-origin" }),
+      jsx("rect", { ...sourceRect, rx: 2, className: "mouse-file-origin" }),
       jsxs("g", {
         "data-object": true,
-        "data-dragging": dragActive,
         transform: "translate(" + (position.x - 16) + " " + (position.y - 20) + ")",
         children: [
           jsx("path", { d: "M0 0h22l10 10v30H0Z M22 0v10h10", className: "mouse-object" }),
