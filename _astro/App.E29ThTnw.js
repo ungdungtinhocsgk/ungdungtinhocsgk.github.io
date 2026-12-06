@@ -52,7 +52,7 @@ function MouseBookPrompt({ status, level, isLastLevel }) {
   const hint = ready
     ? "Nháy vào vùng luyện hoặc nhấn một phím để bắt đầu."
     : isLastLevel
-      ? "Xem kết quả bên dưới hoặc bấm Q để luyện lại từ mức đầu."
+      ? "Xem kết quả bên dưới. Nhấn Q để đóng bài."
       : "Nháy vào vùng luyện hoặc nhấn một phím để bắt đầu mức sau.";
   return (0,P.jsxs)("div", {
     className: "mouse-book-prompt",
@@ -81,7 +81,7 @@ function handleBookKey(event) {
   if (["tab", "escape", "shift", "control", "alt", "meta"].includes(key)) return;
   if (key === "q") {
     event.preventDefault();
-    resetBook();
+    document.querySelector(".window-close-link")?.click();
   } else if (key === "n") {
     if (v === F.at(-1)) return;
     event.preventDefault();
@@ -97,7 +97,7 @@ function handleBookKey(event) {
 
 function q(e){let t=u(e.currentTarget,e.clientX,e.clientY);if(t)return{point:t,pointerId:e.pointerId,pointerType:e.pointerType,button:e.button,buttons:e.buttons,isPrimary:e.isPrimary}}function J(e,t){let n=u(e.currentTarget,e.clientX,e.clientY);n&&(t?V.dblclick(e.button,n):V.click(e.detail,n))}let Y=C?.config.lessonId??v,X=C?.targets[C.targetIndex],Z=X&&T(X.center,_),Q=X?.source&&T(O?.objectCenter??X.source,_),$=z.attempt?.id,se=i?10:12,ce=Y===`mouse-drag`?`Kéo Notes.doc vào vùng nội dung Tài liệu của em (My Documents).`:[`Đưa con trỏ vào ô vuông.`,`Nháy nút chính vào ô vuông.`,`Nháy đúp vào ô vuông.`,`Nháy nút phải vào ô vuông.`][F.indexOf(Y)];return(0,P.jsxs)(`div`,{ref:M,className:i?`mouse-lesson-frame`+(a?` mouse-expanded`:``):void 0,onKeyDown:handleBookKey,children:[i&&(0,P.jsxs)(`header`,{className:`tool-toolbar mouse-lesson-heading`,children:[(0,P.jsxs)("div", { className: "mouse-book-shortcuts", children: [
   (0,P.jsx)("button", { onClick: () => K(false), disabled: v === F.at(-1), children: "Mức sau (N)" }),
-  (0,P.jsx)("button", { onClick: resetBook, children: "Về đầu (Q)" }),
+  (0,P.jsx)("button", { onClick: resetBook, children: "Về đầu" }),
 ] }),(0,P.jsx)(`button`,{id:`mouse-fullscreen`,onClick:()=>void oe(),children:a||h?`Thu nhỏ vùng luyện`:`Toàn màn hình (Full Screen)`})]}),(0,P.jsxs)(s,{status:z.status,configuration:i?(0,P.jsxs)(`p`,{children:[`Mức `,F.indexOf(v)+1,` · `,ce]}):(0,P.jsxs)(P.Fragment,{children:[(0,P.jsxs)(`label`,{children:[`Chế độ `,(0,P.jsxs)(`select`,{value:b,onChange:e=>{let t=e.target.value;x(t),t===`touch-practice`&&v!==`mouse-drag`&&y(`mouse-click`)},children:[(0,P.jsx)(`option`,{value:`mouse`,children:`Luyện chuột`}),(0,P.jsx)(`option`,{value:`touch-practice`,children:`Luyện chạm`})]})]}),` `,(0,P.jsxs)(`label`,{children:[`Bài `,(0,P.jsx)(`select`,{value:v,onChange:e=>y(e.target.value),children:F.filter(e=>b===`mouse`||e===`mouse-click`||e===`mouse-drag`).map(e=>(0,P.jsx)(`option`,{value:e,children:e===`mouse-click`&&b===`touch-practice`?`Chạm vòng tròn`:S[e].title},e))})]}),(0,P.jsx)(`p`,{children:b===`touch-practice`&&v===`mouse-click`?`Chạm một lần vào vòng tròn.`:S[v].instruction}),(0,P.jsx)(l,{path:`cong-cu/luyen-chuot/`,config:{lesson:v}})]}),onStart:()=>W(),message:i&&z.status===`idle`?`Sẵn sàng luyện tập.`:void 0,onPause:()=>{$&&z.update($,`pause`)},onResume:()=>{$&&z.update($,`resume`),N.current?.focus({preventScroll:!0})},onReset:G,result:E&&(0,P.jsxs)(`section`,{id:i?`mouse-book-result`:void 0,"aria-label":`Kết quả luyện tập`,children:[(0,P.jsxs)(`h2`,{children:[`Đã hoàn thành `,E.stats.targetCount,` mục tiêu`]}),(0,P.jsxs)(`p`,{children:[E.stats.practiceMode===`mouse`?`Luyện chuột`:`Luyện chạm`,` · `,n(E.elapsedActiveMs)]}),
 i && v === F.at(-1) && (0,P.jsxs)("p", {
   children: ["Buổi luyện đã hoàn thành ", completedBookLevels.length, "/", F.length, " mức."],
