@@ -119,6 +119,18 @@ for (const shortcut of shortcuts) {
 search.addEventListener("input", filterApps);
 window.addEventListener("popstate", () => showLocation(readLocation()));
 
+for (const icon of document.querySelectorAll("[data-double-click-icon]")) {
+  const card = icon.closest(".app-card");
+  icon.addEventListener("click", event => {
+    const isMouse = event.pointerType === "mouse" || (!event.pointerType && matchMedia("(hover: hover)").matches);
+    if (!isMouse || event.detail !== 1 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    card.focus({ preventScroll: true });
+    card.setAttribute("data-launch-selected", "");
+    card.addEventListener("blur", () => card.removeAttribute("data-launch-selected"), { once: true });
+  });
+}
+
 document.querySelector("#minimize").addEventListener("click", () => {
   setWindowVisible(false);
   taskFolder.focus();

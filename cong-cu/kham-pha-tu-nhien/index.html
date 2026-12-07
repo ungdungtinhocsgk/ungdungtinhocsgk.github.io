@@ -9,8 +9,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/desktop/shell.css">
   <link rel="stylesheet" href="/desktop/window.css">
-  <link rel="stylesheet" href="/desktop/science-game.css">
-  <script type="module" src="/desktop/science-game.js"></script>
+  <link rel="stylesheet" href="/desktop/science-game.css?v=2">
+  <script type="module" src="/desktop/science-game.js?v=2"></script>
 </head>
 <body class="window-page science-page">
   <header class="desktop-header">
@@ -37,15 +37,19 @@
 
       <div class="science-controls">
         <div class="science-modes" role="group" aria-label="Kiểu hoạt động">
-          <button type="button" data-activity="explore" aria-pressed="true">Quan sát</button>
+          <button type="button" data-activity="mission" aria-pressed="true">Chuyến khảo sát</button>
+          <button type="button" data-activity="explore" aria-pressed="false">Quan sát</button>
           <button type="button" data-activity="arrange" aria-pressed="false">Thử thách sắp xếp</button>
         </div>
         <label id="animal-picker" hidden>
           Loài vật
           <select>
+            <option value="butterfly">Bướm</option>
             <option value="ladybug">Bọ rùa</option>
             <option value="salmon">Cá hồi</option>
             <option value="turtle">Rùa biển</option>
+            <option value="chicken">Gà</option>
+            <option value="frog">Ếch</option>
           </select>
         </label>
       </div>
@@ -55,6 +59,7 @@
       <noscript><p class="science-noscript">Bật JavaScript để xem các thẻ và chơi thử thách.</p></noscript>
 
       <div class="science-sources">
+        <a href="https://olm.vn/thu-vien-so/doc-sach/sach.4484767641.4484767641">Sách giáo khoa · Bài 12, trang 55–57</a>
         <a href="https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/1/1658/UserFiles/Bai-tap-tin-hoc-3-ket-noi-tri-thuc-voi-cuoc-song-a8d568c9-881d-40b0-9cb2-1ed37ed591aa.pdf#page=48">Vở bài tập · Bài 12</a>
         <a class="science-solar-source" href="https://science.nasa.gov/solar-system/planets/">Thông tin về hành tinh từ NASA</a>
         <span class="science-solar-source">Hình minh họa hành tinh không theo tỉ lệ.</span>

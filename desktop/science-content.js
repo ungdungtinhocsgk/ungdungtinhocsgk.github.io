@@ -14,6 +14,15 @@ export const planets = [
 ];
 
 export const animals = {
+  butterfly: {
+    name: "Bướm",
+    stages: [
+      card("egg", "Trứng", "Bướm cái đẻ trứng trên cây. Cây đó có thể là nguồn thức ăn của sâu sau khi trứng nở."),
+      card("larva", "Sâu bướm", "Sâu mới nở ăn lá và lớn lên qua nhiều lần lột xác."),
+      card("pupa", "Nhộng", "Sâu hóa nhộng. Cơ thể biến đổi thành bướm bên trong lớp vỏ nhộng."),
+      card("adult", "Bướm trưởng thành", "Bướm ra khỏi vỏ nhộng, duỗi cánh và có thể sinh sản."),
+    ],
+  },
   ladybug: {
     name: "Bọ rùa",
     stages: [
@@ -41,4 +50,33 @@ export const animals = {
       card("adult", "Trưởng thành", "Rùa biển cái trưởng thành có thể quay lại bãi biển để đẻ trứng."),
     ],
   },
+  chicken: {
+    name: "Gà",
+    stages: [
+      card("egg", "Trứng", "Gà mái ấp trứng. Nếu trứng đã được thụ tinh, phôi gà có thể phát triển bên trong."),
+      card("hatchling", "Gà mới nở", "Gà con mổ vỏ trứng để chui ra. Lúc mới nở, cơ thể còn phủ lông tơ."),
+      card("young", "Gà non", "Gà non phát triển lông vũ và lớn dần."),
+      card("adult", "Gà trưởng thành", "Gà đã lớn đủ để sinh sản. Gà mái có thể đẻ trứng."),
+    ],
+  },
+  frog: {
+    name: "Ếch",
+    stages: [
+      card("egg", "Trứng", "Nhiều loài ếch đẻ trứng trong nước. Một lớp chất nhầy bao quanh các trứng."),
+      card("larva", "Nòng nọc", "Nòng nọc nở ra từ trứng, sống trong nước và bơi bằng đuôi."),
+      card("young", "Ếch con còn đuôi", "Nòng nọc mọc chân. Chiếc đuôi ngắn dần khi nó chuyển thành ếch con."),
+      card("adult", "Ếch trưởng thành", "Ếch trưởng thành có bốn chân, không còn đuôi và có thể sinh sản."),
+    ],
+  },
 };
+
+export const missionCrew = [
+  { id: "mai", name: "Mai", icon: "scan", role: "Quan sát và chụp ảnh" },
+  { id: "lam", name: "Lâm", icon: "layers", role: "Theo dõi đường bay" },
+];
+
+export const missionEquipment = [
+  { ...card("camera", "Máy ảnh", "Chụp ảnh hành tinh."), icon: "scan" },
+  { ...card("antenna", "Ăng-ten", "Gửi dữ liệu về Trái Đất."), icon: "monitor" },
+  { ...card("power", "Pin Mặt Trời", "Cấp điện cho thiết bị."), icon: "squares" },
+];

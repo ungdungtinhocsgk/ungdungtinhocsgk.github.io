@@ -290,7 +290,7 @@
   background: #fafcff;
 }
 
-.app-card:hover, .app-card:focus-visible {
+.app-card:hover, .app-card:focus-visible, .app-card[data-launch-selected] {
   background: #f0f6ff;
   border-color: #91b5e5;
 }
