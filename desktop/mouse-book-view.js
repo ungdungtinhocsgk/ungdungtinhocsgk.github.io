@@ -108,7 +108,7 @@ export function MouseBookView({
         children: [
           jsxs("div", { children: [jsx("dt", { children: "Điểm" }), jsx("dd", { children: score?.score ?? "–" })] }),
           jsxs("div", { children: [jsx("dt", { children: "Xếp loại" }), jsx("dd", { children: score?.rating ?? "–" })] }),
-          jsxs("div", { children: [jsx("dt", { children: "Lượt" }), jsx("dd", { children: Math.min(hits + 1, targetCount) + "/" + targetCount })] }),
+          jsxs("div", { children: [jsx("dt", { children: "Lượt xong" }), jsx("dd", { children: hits + "/" + targetCount })] }),
         ],
       }),
     ],

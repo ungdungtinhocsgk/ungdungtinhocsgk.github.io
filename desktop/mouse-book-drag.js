@@ -1,7 +1,8 @@
 import { DragGesture } from "./vendor/use-gesture-drag-10.3.1.js";
 
 export function bindMouseBookDrag(board, { start, move, end, cancel }) {
-  let dragging = false;
+  const owner = board.ownerDocument.defaultView;
+  let activePointer = null;
   let pendingMove = null;
   let frame = 0;
 
@@ -11,24 +12,28 @@ export function bindMouseBookDrag(board, { start, move, end, cancel }) {
     pendingMove = null;
   }
 
-  const gesture = new DragGesture(board, ({ event, first, last, canceled }) => {
-    if (first) {
-      dragging = start(event);
-      return;
+  function finish(event) {
+    if (event.pointerId !== activePointer) return;
+    activePointer = null;
+    stopFrame();
+    if (event.type === "pointerup") {
+      end(event);
+    } else {
+      cancel();
     }
-    if (!dragging) return;
+  }
 
+  // Read the release before any gesture or pointer-capture cleanup can consume it.
+  owner.addEventListener("pointerup", finish, true);
+  owner.addEventListener("pointercancel", finish, true);
+  const gesture = new DragGesture(board, ({ event, first, last, canceled }) => {
+    if (first && start(event)) activePointer = event.pointerId;
+    if (event.pointerId !== activePointer) return;
     if (last || canceled) {
-      dragging = false;
-      stopFrame();
-      if (event.type === "pointerup" && !canceled) {
-        move(event);
-        end(event);
-      } else {
-        cancel();
-      }
+      finish(event);
       return;
     }
+    if (first) return;
 
     pendingMove = event;
     if (frame) return;
@@ -36,7 +41,7 @@ export function bindMouseBookDrag(board, { start, move, end, cancel }) {
       frame = 0;
       const latest = pendingMove;
       pendingMove = null;
-      if (dragging && latest) move(latest);
+      if (activePointer !== null && latest) move(latest);
     });
   }, {
     threshold: 0,
@@ -45,10 +50,12 @@ export function bindMouseBookDrag(board, { start, move, end, cancel }) {
   });
 
   return () => {
+    owner.removeEventListener("pointerup", finish, true);
+    owner.removeEventListener("pointercancel", finish, true);
     stopFrame();
     gesture.destroy();
-    if (dragging) {
-      dragging = false;
+    if (activePointer !== null) {
+      activePointer = null;
       cancel();
     }
   };
