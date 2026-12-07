@@ -325,6 +325,32 @@
   background: #d8f1e6;
 }
 
+.science-art { background: #e4ecff; }
+
+.app-card--feature .science-art {
+  width: 72px;
+  height: 72px;
+}
+
+.science-art-planet {
+  position: relative;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: linear-gradient(138deg, #a0cdee, #496db1 70%, #384880);
+}
+
+.app-card--feature .science-art-planet { width: 31px; height: 31px; }
+
+.science-art-planet::after {
+  content: "";
+  position: absolute;
+  inset: 29% -24%;
+  border: 2px solid #465784;
+  border-radius: 50%;
+  transform: rotate(-31deg);
+}
+
 .mouse-art {
   position: relative;
   width: 72px;

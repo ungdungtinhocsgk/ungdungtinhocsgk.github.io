@@ -3,7 +3,7 @@ const defaultFolder = "tin-hoc-lop-3";
 const folders = {
   "tin-hoc-lop-3": {
     title: "Tin học lớp 3",
-    description: "Phần mềm thực hành theo sách Chân trời sáng tạo.",
+    description: "Các bài thực hành và trò chơi Tin học dành cho lớp 3.",
   },
   "ung-dung": {
     title: "Ứng dụng",
@@ -36,8 +36,9 @@ function filterApps() {
   let matches = 0;
 
   for (const card of appCards) {
+    const text = card.querySelector(".app-text").textContent;
     const isMatch = card.dataset.folder === currentFolder
-      && normalize(card.querySelector(".app-text").textContent).includes(query);
+      && normalize(text + " " + (card.dataset.search ?? "")).includes(query);
     card.hidden = !isMatch;
     matches += Number(isMatch);
   }

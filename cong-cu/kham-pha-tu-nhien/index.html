@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quan sát tám hành tinh và chơi thử thách sắp xếp vòng đời động vật theo Bài 12 Tin học lớp 3.">
+  <title>Khám phá tự nhiên · Công cụ Tin học</title>
+  <link rel="canonical" href="https://ungdungtinhocsgk.github.io/cong-cu/kham-pha-tu-nhien/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/desktop/shell.css">
+  <link rel="stylesheet" href="/desktop/window.css">
+  <link rel="stylesheet" href="/desktop/science-game.css">
+  <script type="module" src="/desktop/science-game.js"></script>
+</head>
+<body class="window-page science-page">
+  <header class="desktop-header">
+    <a href="/"><span class="brand-icon" aria-hidden="true"><i class="icon" data-icon="monitor"></i></span>Công cụ Tin học</a>
+  </header>
+
+  <main id="science-game" class="app-window science-window" aria-labelledby="window-title" data-topic="solar">
+    <div class="app-window-title">
+      <h1 id="window-title"><i class="icon" data-icon="scan" aria-hidden="true"></i>Khám phá tự nhiên</h1>
+      <a class="window-close-link" href="/#tin-hoc-lop-3" aria-label="Về thư mục Tin học lớp 3" title="Về thư mục Tin học lớp 3"><i class="icon" data-icon="close" aria-hidden="true"></i></a>
+    </div>
+
+    <div class="science-main">
+      <div class="science-banner">
+        <div class="science-banner-text">
+          <p>Bài 12 · Tin học 3 Kết nối tri thức</p>
+          <h2 id="science-topic-title">Hệ Mặt Trời</h2>
+        </div>
+        <nav class="science-topics" aria-label="Chủ đề khoa học">
+          <button type="button" data-topic-choice="solar" aria-pressed="true"><i class="icon" data-icon="scan" aria-hidden="true"></i>Hệ Mặt Trời</button>
+          <button type="button" data-topic-choice="life" aria-pressed="false"><i class="icon" data-icon="layers" aria-hidden="true"></i>Vòng đời động vật</button>
+        </nav>
+      </div>
+
+      <div class="science-controls">
+        <div class="science-modes" role="group" aria-label="Kiểu hoạt động">
+          <button type="button" data-activity="explore" aria-pressed="true">Quan sát</button>
+          <button type="button" data-activity="arrange" aria-pressed="false">Thử thách sắp xếp</button>
+        </div>
+        <label id="animal-picker" hidden>
+          Loài vật
+          <select>
+            <option value="ladybug">Bọ rùa</option>
+            <option value="salmon">Cá hồi</option>
+            <option value="turtle">Rùa biển</option>
+          </select>
+        </label>
+      </div>
+
+      <section id="science-stage" aria-label="Khu khám phá"></section>
+      <p id="science-feedback" role="status"></p>
+      <noscript><p class="science-noscript">Bật JavaScript để xem các thẻ và chơi thử thách.</p></noscript>
+
+      <div class="science-sources">
+        <a href="https://medialib.qlgd.edu.vn/Uploads/THU_VIEN/shn/1/1658/UserFiles/Bai-tap-tin-hoc-3-ket-noi-tri-thuc-voi-cuoc-song-a8d568c9-881d-40b0-9cb2-1ed37ed591aa.pdf#page=48">Vở bài tập · Bài 12</a>
+        <a class="science-solar-source" href="https://science.nasa.gov/solar-system/planets/">Thông tin về hành tinh từ NASA</a>
+        <span class="science-solar-source">Hình minh họa hành tinh không theo tỉ lệ.</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="window-taskbar">
+    <a class="taskbar-home" href="/#man-hinh"><i class="icon start-mark" data-icon="grid" aria-hidden="true"></i>Màn hình</a>
+    <nav aria-label="Lối tắt trên thanh tác vụ">
+      <a href="/#ung-dung" aria-label="Ứng dụng" title="Ứng dụng"><i class="icon" data-icon="folder" aria-hidden="true"></i><span>Ứng dụng</span></a>
+      <a href="/#tin-hoc-lop-3" aria-label="Tin học lớp 3" title="Tin học lớp 3"><i class="icon" data-icon="book" aria-hidden="true"></i><span>Tin học lớp 3</span></a>
+      <a href="/huong-dan/" aria-label="Hướng dẫn" title="Hướng dẫn"><i class="icon" data-icon="info" aria-hidden="true"></i><span>Hướng dẫn</span></a>
+      <a href="/tien-do/" aria-label="Tiến độ" title="Tiến độ"><i class="icon" data-icon="chart" aria-hidden="true"></i><span>Tiến độ</span></a>
+    </nav>
+  </footer>
+</body>
+</html>
