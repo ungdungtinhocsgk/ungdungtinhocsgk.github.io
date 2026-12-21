@@ -1,5 +1,5 @@
 import render from "../_astro/client.CzWaolnw.js";
-import ToolHost from "../_astro/ToolHost.ZO4q6KnM.js?v=8";
+import ToolHost from "../_astro/ToolHost.ZO4q6KnM.js?v=9";
 
 async function mount(root) {
   const toolId = root.dataset.tool;

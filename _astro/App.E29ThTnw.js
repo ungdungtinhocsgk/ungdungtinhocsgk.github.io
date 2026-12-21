@@ -1,4 +1,4 @@
-import { MouseBookDropEffect, MouseBookDrag, MouseBookView } from "../desktop/mouse-book-view.js?v=5";
+import { MouseBookDropEffect, MouseBookDrag, MouseBookView } from "../desktop/mouse-book-view.js?v=6";
 import { bindMouseBookDrag, drawMouseBookDrag } from "../desktop/mouse-book-drag.js?v=2";
 import { scoreMouseStage, summarizeMouseScore } from "../desktop/mouse-score.js";
 import{t as e}from"./react.C1eXT9gT.js";import{D as t,i as n,t as r}from"./jsx-runtime.CNoT-NCB.js";import{i,r as a,t as o}from"./rng.B6OwoS1n.js";import{n as c}from"./tools.BycMwjAN.js";import{t as u}from"./coordinates.BV973Npn.js";import{t as f}from"./useSessionClock.B73AN6hS.js";var p=e(),m=[64,56,48,40,36,32,28,24,20,16],h=480,g=e=>({x:e.x+e.width/2,y:e.y+e.height/2}),_=e=>({x:e.x/640,y:e.y/h}),v=(e,t)=>t.x>=e.x&&t.x<=e.x+e.width&&t.y>=e.y&&t.y<=e.y+e.height,y=[[40,70,320,220],[70,330,300,80],[550,70,100,220]].map(([e,t,n,r])=>{let i={x:e,y:t,width:32,height:40},a={x:n+8,y:r+40,width:184,height:112};return{sourceRect:i,dropRect:a,source:_(g(i)),center:_(g(a)),diameter:0}});function b(e,t){return e.x+e.width+8<=t.x||t.x+t.width+8<=e.x||e.y+e.height+8<=t.y||t.y+t.height+8<=e.y}function x(e){let t=i(e.seed),n=t=>e.lessonId+`-`+(t+1);if(e.lessonId===`mouse-drag`){let r=[];for(;r.length<e.targetCount;){let e=a(y,t);r.at(-1)===e[0]&&([e[0],e[1]]=[e[1],e[0]]),r.push(...e)}return r.slice(0,e.targetCount).map((e,t)=>({...e,id:n(t)}))}let r;return m.map((e,i)=>{let a=616-e,o=420-e,s=(t,n)=>({x:t,y:n,width:e,height:e}),c;for(let e=0;e<20;e++){let e=s(24+t()*(a-24),48+t()*(o-48));if(!r||b(r,e)){c=e;break}}if(!c&&r){let e=g(r);c=[s(24,48),s(a,48),s(24,o),s(a,o)].filter(e=>b(r,e)).sort((t,n)=>Math.hypot(g(n).x-e.x,g(n).y-e.y)-Math.hypot(g(t).x-e.x,g(t).y-e.y))[0]}if(!c)throw Error(`Không có vị trí hợp lệ cho mục tiêu kế tiếp.`);return r=c,{id:n(i),center:_(g(c)),diameter:e,targetRect:c}})}var S = {
@@ -73,13 +73,21 @@ dblclick(button, point) {
 },leave(){let t=e();t&&s(t,`HOVER_LEAVE`)},cancel:c}}var P=r(),F=Object.keys(S);
 
 function I({onResult:e}){let[r]=(0,p.useState)(()=>t("mouse",new URLSearchParams("profile=mouse-vn-primary&book=mouse-basic-1_8-ctst3"))),[a,m]=(0,p.useState)(!1),[h,g]=(0,p.useState)(!1),[v,y]=(0,p.useState)(()=>{let e=c(new URLSearchParams(location.search),`lesson`);return F.find(t=>t===e)??`mouse-move`}),[C,w]=(0,p.useState)(),[E,D]=(0,p.useState)(),[A,j]=(0,p.useState)(``),M=(0,p.useRef)(null),N=(0,p.useRef)(null),I=(0,p.useRef)(null),L=(0,p.useRef)(null),R=(0,p.useRef)(e);
-const [completedBookLevels, setCompletedBookLevels] = (0,p.useState)([]);
+// Pointer handlers are bound once, so read the current session through a ref.
+const sessionScores = p.useRef({});
+const levelScores = sessionScores.current;
+const [recentTotals, setRecentTotals] = (0,p.useState)([]);
 const [dropEffect, setDropEffect] = (0,p.useState)(null);
 (0,p.useEffect)(() => {
   if (document.activeElement === document.body) N.current?.focus({ preventScroll: true });
 }, []);
 (0,p.useEffect)(()=>{R.current=e},[e]),(0,p.useEffect)(()=>{let e=()=>g(document.fullscreenElement===M.current);return document.addEventListener(`fullscreenchange`,e),()=>document.removeEventListener(`fullscreenchange`,e)},[]);let z=f((e,t)=>B({type:`TICK`,runId:t,nowMs:e}));function B(e){let t=L.current,n=z.current.current;if(!t||!n||n.id!==e.runId||e.type!==`PAUSE`&&n.clock.status()!==`running`)return;let i=ne(t,e);if(t===i||(L.current=i,w(i),(e.type===`TRY_ACTION`||i.successes!==t.successes)&&j(``),i.status!==`completed`))return;z.update(n.id,`complete`);let a={toolId:`mouse`,schemaVersion:1,contentVersion:1,startedAt:n.startedAt,endedAt:new Date().toISOString(),attemptId:n.id,elapsedActiveMs:n.clock.nowActiveMs(),lessonId:i.config.lessonId,seed:i.config.seed,...r?{bookProfileId:r.bookProfileId,uiProfileId:r.uiProfileId,referenceId:r.referenceId}:{},inputMode:i.config.inputMode===`mouse`?`mouse`:`touch`,outcome:`completed`,stats:re(i)};
-  setCompletedBookLevels(levels => levels.includes(i.config.lessonId) ? levels : [...levels, i.config.lessonId]);
+  const scores = {...sessionScores.current, [i.config.lessonId]: i.bookScore.total};
+  sessionScores.current = scores;
+  if (i.config.lessonId === F.at(-1) && F.every(id => id in scores)) {
+    const total = Object.values(scores).reduce((sum, value) => sum + value, 0);
+    setRecentTotals(previous => [...previous, total].slice(-3));
+  }
 D(a),R.current(a)}let[V]=(0,p.useState)(()=>ie({read:()=>{let e=L.current,t=z.current.current;return!e||t?.clock.status()!==`running`?null:{state:e,nowMs:t.clock.nowActiveMs()}},dispatch:B,showDrag: (drag, pointer) => {
   const run = L.current;
   const target = run?.targets[run.targetIndex];
@@ -105,7 +113,7 @@ let n = new ResizeObserver(([entry]) => {
 }function G(){U(),z.reset(),L.current=null,w(void 0),D(void 0),j(``),setDropEffect(null)}async function oe(){if(document.fullscreenElement===M.current)await document.exitFullscreen();else if(a)m(!1);else try{if(!M.current?.requestFullscreen)throw Error();await M.current.requestFullscreen(),N.current?.focus()}catch{m(!0),N.current?.focus()}}function K(e){let t=F[F.indexOf(v)+1];t&&(G(),y(t),e?W(t):N.current?.focus({preventScroll:!0}))}function resetBook() {
   G();
   y(F[0]);
-  setCompletedBookLevels([]);
+  sessionScores.current = {};
   N.current?.focus({ preventScroll: true });
 }
 
@@ -126,7 +134,10 @@ function handleBookKey(event) {
     return;
   }
   if (["tab", "escape", "shift", "control", "alt", "meta"].includes(key)) return;
-  if (key === "q") {
+  if (key === "f2") {
+    event.preventDefault();
+    resetBook();
+  } else if (key === "q") {
     event.preventDefault();
     document.querySelector(".window-close-link")?.click();
   } else if (key === "n") {
@@ -218,7 +229,8 @@ onLostPointerCapture:isBookDrag?undefined:e=>{I.current===e.pointerId&&(I.curren
     score: summarizeMouseScore(C), hits: C?.successes ?? 0, targetCount: 10,
     feedback: z.status === "running" ? feedback : "",
     result: E, elapsed: n(E?.elapsedActiveMs ?? z.elapsed),
-    completedCount: completedBookLevels.length, totalLevels: F.length,
+    completedCount: Object.keys(levelScores).length, totalLevels: F.length,
+    total: Object.values(levelScores).reduce((sum, points) => sum + points, 0), recentTotals,
     onStart: () => W(), onPause: pauseBook, onResume: resumeBook,
     onSkip: () => K(false), onNext: () => K(true), onReset: resetBook,
     onFullscreen: () => void oe(), onKeyDown: handleBookKey,

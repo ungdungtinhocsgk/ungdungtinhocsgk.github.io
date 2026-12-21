@@ -1,3 +1,4 @@
+import {picture,binIcon,house} from "./figures.js";
 function shuffle(values){
   const copy=[...values];
   for(let i=copy.length-1;i>0;i--){
@@ -12,7 +13,7 @@ function quiz({root,img,task,notify,finish}){
     const [art,text,answer,b,c,reason]=task.questions[index];
     root.innerHTML=`<div class="question">
       <div class="steps">${task.questions.map((_,j)=>`<i class="${j<=index?"on":""}"></i>`).join("")}</div>
-      ${img(art)}
+      ${picture(art)}
       <small>Câu ${index+1} / ${task.questions.length}</small>
       <h1>${text}</h1>
       <div class="options">${shuffle([answer,b,c]).map((opt,i)=>`<button><b>${"ABC"[i]}</b><span>${opt}</span></button>`).join("")}</div>
@@ -45,7 +46,7 @@ function quiz({root,img,task,notify,finish}){
 }
 
 // Move a copy in viewport coordinates so the original grab point stays put.
-function dragCards(root,place,signal){
+export function dragCards(root,place,signal){
   let drag;
   function cancel(){
     if(!drag)return;
@@ -99,19 +100,26 @@ function dragCards(root,place,signal){
   signal.addEventListener("abort",cancel);
 }
 export function practice(ctx){
-  const {root,img,task,notify,finish,signal}=ctx;
+  const {root,img,task,notify,finish,signal,n,i:exercise}=ctx;
   if(task.kind==="quiz")return quiz(ctx);
   const ordered=task.kind==="order";
+  const animals=n===7&&exercise<2;
+  const waste=n===15&&exercise===3;
+  const houseSteps=n===14&&exercise===3;
+  const pair=n===15&&exercise===0;
+  const theme=animals?"animal-boxes":waste?"recycling":houseSteps?"house-steps":pair?"pairing":n===8?"tree-map":n===7?"produce":"";
   let selected=null,filled=0;
   const {items}=task;
   const bins=ordered?items.map((_,i)=>`Bước ${i+1}`):task.bins;
-  root.innerHTML=`<div class="board ${ordered?"ordered":""}">
+  root.innerHTML=`<div class="board ${theme} ${ordered?"ordered":""}">
     <div class="instructions"><h1>${task.prompt}</h1><b id="counter">0 / ${items.length}</b></div>
-    <div class="pieces">${shuffle(items.map((_,i)=>i)).map(i=>`<button class="piece" data-card="${i}" aria-pressed="false">${img(items[i][0])}${items[i][1]}</button>`).join("")}</div>
-    <div class="bins" style="--count:${bins.length}">${bins.map((text,i)=>`<button data-bin="${i}"><b>${text}</b><span></span></button>`).join("")}</div></div>`;
+    ${n===8?'<div class="tree-root">Học tập</div>':""}
+    <div class="pieces">${shuffle(items.map((_,i)=>i)).map(i=>`<button class="piece" data-card="${i}" aria-pressed="false">${houseSteps?"":img(items[i][0])}${items[i][1]}</button>`).join("")}</div>
+    <div class="bins" style="--count:${bins.length}">${bins.map((text,i)=>`<button data-bin="${i}">${waste?binIcon(i):""}${houseSteps?house(i):""}<b>${text}</b><span class="placed"></span></button>`).join("")}</div></div>`;
   const tip=ordered?"Chọn các thẻ theo thứ tự hoặc kéo thẻ vào bước tương ứng.":"Kéo thẻ vào nhóm hoặc chọn thẻ rồi chọn nhóm.";
   notify(tip);
   function place(card,bin){
+    if(bin.disabled||!card.isConnected)return;
     const id=Number(card.dataset.card);
     if(Number(bin.dataset.bin)!==(ordered?id:items[id][2])){
       notify(ordered?"Bước này chưa phù hợp. Hãy thử vị trí khác.":"Thẻ này thuộc nhóm khác. Em thử lại nhé.","no");
@@ -120,12 +128,35 @@ export function practice(ctx){
     const item=items[id];
     selected?.setAttribute("aria-pressed","false");
     selected=null;
-    bin.querySelector("span").insertAdjacentHTML("beforeend",`<span>${img(item[0])}${item[1]}</span>`);
-    if(ordered)bin.disabled=true;
+    bin.querySelector(".placed").insertAdjacentHTML("beforeend",`<span data-placed="${item[0]}">${houseSteps?"":img(item[0])}${item[1]}</span>`);
+    if(ordered||pair)bin.disabled=true;
     card.replaceWith(document.createElement("span"));
     root.querySelector("#counter").textContent=`${++filled} / ${items.length}`;
     if(filled===items.length){
       root.querySelector(".pieces").hidden=true;
+      if(animals){
+        root.querySelector(".instructions h1").textContent="Tìm thẻ con voi.";
+        notify("Nháy vào thẻ con voi trong hộp em vừa xếp.");
+        const boxes=root.querySelector(".bins");
+        for(const box of boxes.querySelectorAll("[data-bin]")){
+          const container=document.createElement("div");
+          container.className="open-box";
+          container.append(...box.childNodes);
+          box.replaceWith(container);
+        }
+        for(const el of boxes.querySelectorAll("[data-placed]")){
+          const b=document.createElement("button");
+          b.append(...el.childNodes);
+          b.onclick=()=>{
+            if(el.dataset.placed!=="elephant")return notify("Em hãy tìm lại thẻ con voi.","no");
+            b.classList.add("right");
+            boxes.querySelectorAll("button").forEach(item=>item.disabled=true);
+            finish(exercise===0?"Đúng rồi! Voi sống trên cạn.":"Đúng rồi! Voi thuộc nhóm động vật sống trong rừng.");
+          };
+          el.replaceWith(b);
+        }
+        return;
+      }
       return finish();
     }
     notify("Đúng rồi! "+tip,"yes");

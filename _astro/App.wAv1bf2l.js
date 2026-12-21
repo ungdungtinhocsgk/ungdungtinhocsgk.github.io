@@ -1,5 +1,5 @@
 import { typingKeyLessons } from "../desktop/typing-lessons.js?v=2";
-import { TypingClassroom } from "../desktop/typing-classroom.js?v=2";
+import { TypingClassroom } from "../desktop/typing-classroom.js?v=3";
 import { t as react } from "./react.C1eXT9gT.js";
 import { n as param } from "./tools.BycMwjAN.js";
 import { D as resolveProfile, i as formatTime, t as jsxRuntime } from "./jsx-runtime.CNoT-NCB.js";

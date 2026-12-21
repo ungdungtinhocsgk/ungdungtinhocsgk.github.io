@@ -61,7 +61,7 @@ export function files({root,notify,finish,esc,img,task,signal}){
     const editable=selected?.art==="folder";
     root.innerHTML=`<div class="workspace">
       <div class="explorer">
-        <div class="ribbon">
+        <div class="file-heading">This PC</div><div class="ribbon"><strong>Home</strong>
           <button data-op="up" ${here===pc?"disabled":""}>↑ Lên</button>
           <button data-op="add" ${here===pc||mode==="find"?"disabled":""}>${img("folder")} New folder</button>
           <button data-op="rename" ${editable&&mode!=="find"?"":"disabled"}>Rename</button>
@@ -101,14 +101,24 @@ export function files({root,notify,finish,esc,img,task,signal}){
   function edit(op){
     if(op==="up")return here.parent&&open(here.parent);
     if(mode==="find"||here===pc||op!=="add"&&selected?.art!=="folder")return;
+    if(root.querySelector(".contents form"))return;
     const dialog=root.querySelector("dialog"),form=dialog.querySelector("form");
     const del=op==="delete",rename=op==="rename";
-    form.innerHTML=`<h2>${del?"Xoá thư mục":rename?"Đổi tên thư mục":"Tạo thư mục mới"}</h2>
-      ${del?`<p>Em muốn xoá “${esc(selected.name)}” và các mục bên trong?</p>`:`<input aria-label="Tên thư mục" required maxlength="52" autocomplete="off" value="${rename?esc(selected.name):"New folder"}">`}
-      <p role="alert"></p><div><button type="button" data-cancel>Huỷ</button><button class="primary">${del?"Xoá":"Đồng ý"}</button></div>`;
-    form.querySelector("[data-cancel]").onclick=()=>dialog.close();
+    if(del){
+      form.innerHTML=`<h2>Xoá thư mục</h2><p>Em muốn xoá “${esc(selected.name)}” và các mục bên trong?</p>
+        <div><button type="button" data-cancel>Huỷ</button><button class="primary">Xoá</button></div>`;
+      form.querySelector("[data-cancel]").onclick=()=>dialog.close();
+      dialog.showModal();
+    }else{
+      form.innerHTML=`${img("folder")}<input aria-label="Tên thư mục" required maxlength="52" autocomplete="off" value="${rename?esc(selected.name):"New folder"}">
+        <button class="primary" aria-label="Đồng ý">✓</button><button type="button" data-cancel aria-label="Huỷ">×</button><p role="alert"></p>`;
+      if(rename)root.querySelector(`[data-node="${selected.id}"]`).replaceWith(form);
+      else root.querySelector(".contents").append(form);
+      form.querySelector("[data-cancel]").onclick=draw;
+      form.onkeydown=e=>{if(e.key==="Escape")draw();};
+    }
     const input=form.querySelector("input");
-    dialog.showModal();
+    input?.focus();
     input?.select();
     form.onsubmit=e=>{
       e.preventDefault();
@@ -131,7 +141,7 @@ export function files({root,notify,finish,esc,img,task,signal}){
   }
   root.onclick=e=>{
     const btn=e.target.closest("button");
-    if(!btn||btn.closest("dialog"))return;
+    if(!btn||btn.closest("dialog,form")||root.querySelector(".contents form"))return;
     if(btn.dataset.op)return edit(btn.dataset.op);
     if(btn.dataset.tree)return open(findDir(+btn.dataset.tree));
     if(btn.dataset.node){
@@ -143,7 +153,7 @@ export function files({root,notify,finish,esc,img,task,signal}){
     }
   };
   document.addEventListener("keydown",e=>{
-    if(root.querySelector("dialog[open]"))return;
+    if(root.querySelector("dialog[open],.contents form"))return;
     if(e.key==="F2"||e.key==="Delete"){e.preventDefault();edit(e.key==="F2"?"rename":"delete");}
     if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="n"){e.preventDefault();edit("add");}
   },{signal});

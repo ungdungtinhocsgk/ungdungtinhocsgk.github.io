@@ -4,7 +4,7 @@ function card(id, name, detail) {
 
 export const planets = [
   card("mercury", "Thủy tinh", "Hành tinh nhỏ nhất và ở gần Mặt Trời nhất."),
-  card("venus", "Kim tinh", "Lớp khí quyển dày giữ nhiệt, khiến Sao Kim nóng nhất trong tám hành tinh."),
+  card("venus", "Kim tinh", "Đây là hành tinh nóng nhất. Nhìn từ Trái Đất, Kim tinh sáng hơn các hành tinh khác."),
   card("earth", "Trái Đất", "Nơi chúng ta sống. Nước bao phủ phần lớn bề mặt Trái Đất."),
   card("mars", "Hỏa tinh", "Bụi đá chứa ôxít sắt tạo nên sắc đỏ của Sao Hỏa."),
   card("jupiter", "Mộc tinh", "Hành tinh lớn nhất. Vết Đỏ Lớn là một cơn bão khổng lồ."),

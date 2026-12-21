@@ -1,4 +1,4 @@
-import { planets, animals, missionCrew, missionEquipment, stageLabels } from "./science-content.js?v=3";
+import { planets, animals, missionCrew, missionEquipment, stageLabels } from "./science-content.js?v=4";
 import { icon, character, part, rocket, planet, svg } from "./science-art.js";
 import { connectScienceDrag } from "./science-drag.js?v=5";
 import { startFlight } from "./science-flight.js";
@@ -151,6 +151,7 @@ function cycle() {
       ${list.map((item,i)=>slot(i,"phase",`<span>${labels[i]}</span>`)).join("")}
     </div>
     <div class="key">${list.map((item,i)=>`<button data-fact="${i}"><b>${labels[i]}</b>${wet?"":` · ${item.name}`}</button>`).join("")}</div>
+    ${done && !wet && species==="butterfly" ? '<button class="pill" data-action="review">Trả lời câu hỏi</button>' : ""}
     ${control("home","Thoát","grid","sw")}
     ${wet ? "" : control("animals","Chọn loài động vật khác","next","se")}
     ${done?control(screen,"Chơi lại","again","nw"):""}`;
@@ -182,6 +183,48 @@ function sort() {
     <div class="sorting tray">${pool.map(i=>tile(i)).join("")}</div>
     ${back("destination")}${control("sort","Chơi lại","again","se")}`;
 }
+function reviewObservation() {
+  const venus = screen === "arrival";
+  const question = venus ? {
+    text:"Kim tinh có đặc điểm gì?",
+    options:["Lớn nhất Hệ Mặt Trời.", "Nóng nhất và rất sáng khi nhìn từ Trái Đất.", "Gần Mặt Trời nhất."],
+    answer:1,
+    clue:"Em hãy đọc lại phần giới thiệu về nhiệt độ của Kim tinh."
+  } : {
+    text:"Vòng đời của bướm diễn ra theo thứ tự nào?",
+    options:["Trứng → sâu bướm → bướm", "Trứng → nhộng → sâu bướm → bướm", "Trứng → sâu bướm → nhộng → bướm"],
+    answer:2,
+    clue:"Hãy lần theo các mũi tên, bắt đầu từ những quả trứng."
+  };
+  const dialog = document.createElement("dialog");
+  dialog.className = "review";
+  dialog.setAttribute("aria-labelledby","question");
+  dialog.innerHTML = `<p>Nhiệm vụ 3 · Kể lại điều em quan sát được</p>
+    <h3 id="question">${question.text}</h3>
+    ${question.options.map((option,i)=>`<button data-choice="${i}">${"ABC"[i]}. ${option}</button>`).join("")}
+    <p role="status"></p><button class="pill">Quan sát tiếp</button>`;
+  dialog.querySelector(".pill").onclick = () => dialog.close();
+  dialog.addEventListener("close",()=>dialog.remove());
+  const options = dialog.querySelectorAll("[data-choice]");
+  options.forEach((button,i) => {
+    button.onclick = () => {
+      const correct = i === question.answer;
+      button.dataset.correct = String(correct);
+      button.disabled = true;
+      dialog.querySelector("[role=status]").textContent = correct
+        ? "Đúng rồi! Em hãy kể lại cho bạn cùng nghe."
+        : question.clue;
+      if (correct) {
+        options.forEach(option => option.disabled = true);
+        dialog.querySelector(".pill").focus();
+        tone();
+      }
+    };
+  });
+  document.querySelector("#science-game").append(dialog);
+  dialog.showModal();
+}
+
 function arrive({index,score,hits}) {
   const target = planets[index];
   earn("crew", score>=6 ? 3 : score>=3 ? 2 : 1);
@@ -190,6 +233,7 @@ function arrive({index,score,hits}) {
     <div class="notes"><h3>${target.name} · ★ ${score}</h3>
     <p>Hành tinh thứ ${index+1} tính từ Mặt Trời. ${target.detail}</p>
     <p>Em hãy ghi đặc điểm của ${target.name} vào vở.</p>
+    ${index===1 ? '<button class="pill" data-action="review">Trả lời câu hỏi</button>' : ""}
     <button class="pill" data-action="destination">Chọn hành tinh khác</button></div>
     ${home()}${back("destination")}<span class="pilot">${character(pilot)}${missionCrew[pilot]} · ${hits} lần va chạm</span>`);
 }
@@ -284,6 +328,7 @@ stage.addEventListener("click", event=>{
     stage.querySelector(".readout").textContent = `${planets[index].name} · Hành tinh thứ ${index+1} tính từ Mặt Trời. ${planets[index].detail}`;
     return;
   }
+  if (action==="review") return reviewObservation();
   if (action==="pause") return flight.toggle();
   if (button.hasAttribute("data-piece")) return tap(button);
   if (slot!==undefined) {
@@ -306,6 +351,7 @@ stage.addEventListener("click", event=>{
   } else if (views[action]) show(action);
 });
 document.addEventListener("keydown",e=>{
+  if (document.querySelector("dialog.review[open]")) return;
   if (e.key==="Escape" && screen!=="home") {
     e.preventDefault();
     show("home");

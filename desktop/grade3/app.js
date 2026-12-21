@@ -1,12 +1,13 @@
-import {lessons} from "./lessons.js?v=2";
+import {art as img} from "./figures.js";
+import {devices,remote,desktop,tree} from "./scenes.js";
+import {lessons} from "./lessons.js?v=3";
 import {pages, topics, lessonHeading, pageNumber, glossary} from "./book.js";
-import {practice} from "./practice.js";
-import {robot} from "./robot.js";
-import {files} from "./files.js";
+import {practice} from "./practice.js?v=3";
+import {robot} from "./robot.js?v=3";
+import {files} from "./files.js?v=3";
 
 const page = document.querySelector("#page");
 const back = document.querySelector("#back");
-const img = (name, alt="") => `<img draggable="false" src="/desktop/grade3/art/${name}.svg" alt="${alt}">`;
 const esc = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const path = (n,i=0) => lessons[n]?.url || `#bai-${n}${i?"/"+(i+1):""}`;
 const key = (n,i) => `lop3:done:${n}:${i}`;
@@ -83,7 +84,7 @@ function render(){
     <button id="again" title="Làm lại bài tập">↺ Làm lại</button>
     </nav><section id="activity"></section>
     <div class="feedback"><div role="status" id="note"></div><a id="next" hidden></a></div>
-    ${pageNumber(pages[n])}`;
+    ${pageNumber(task.page ?? pages[n])}`;
   const root=page.querySelector("#activity");
   const note=page.querySelector("#note");
   const next=page.querySelector("#next");
@@ -103,8 +104,8 @@ function render(){
     next.textContent=lesson.tasks[i+1]?"Bài tập tiếp →":"Về mục lục →";
   };
   page.querySelector("#again").onclick=render;
-  const setup=({files,robot})[task.kind] || practice;
-  setup({root,img,esc,task,signal,notify,finish,render});
+  const setup=({files,robot,devices,remote,desktop,tree})[task.kind] || practice;
+  setup({n,i,root,img,esc,task,signal,notify,finish,render});
 }
 window.addEventListener("hashchange",render);
 render();

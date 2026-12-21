@@ -314,3 +314,10 @@
 
 .mouse-book-hud dt { font-size: 12px; }
 .mouse-book-hud dd { color: #203978; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mouse-final table {border-collapse:collapse;margin:6px auto 15px;color:#162634;font:15px Arial,sans-serif;background:#c4effc}
+.mouse-final :is(th,td) {border:1px solid white;padding:6px 14px}
+.mouse-final th:first-child {background:#66d6f9;text-align:left}
+.mouse-final button {min-width:112px}
+.mouse-book-hud dt {color:#8d0064;font-weight:bold}
+.mouse-book-hud dd {font-size:15px;color:#001dbe}
+.mouse-book-hud div:last-child dd {color:#af1528}
