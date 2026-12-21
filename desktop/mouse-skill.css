@@ -8,9 +8,12 @@
   background: #090a0e;
 }
 
-.mouse-skill-page :is(.desktop-header, .window-taskbar, .app-directory, .mouse-tool-intro, .reference-profiles, .mouse-tool-notes) {
-  display: none;
-}
+.mouse-book-board { overflow: hidden; }
+.mouse-book-board svg { touch-action: none; }
+.mouse-object { fill: #ffdb92; stroke: #6e481a; stroke-width: 3px; }
+.mouse-success { font-size: 36px; font-weight: 800; animation: .12s linear both mouse-success; }
+@keyframes mouse-success { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mouse-success { display: none; } }
 
 .mouse-skill-page .app-window {
   display: grid;

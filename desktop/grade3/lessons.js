@@ -55,7 +55,7 @@ export const lessons = [
       ["computer","Đóng các phần mềm đang mở"],["monitor","Mở bảng chọn Start"],["plug","Chọn Power"],["clock","Chọn Shut down và đợi máy tắt"],["monitor","Tắt màn hình rời"]
     ])
   ]},
-  {title:"Sử dụng bàn phím",art:"keys",url:"/cong-cu/luyen-go/?profile=typing-vn-keyboard&book=typing-rapidtyping-ctst3"},
+  {title:"Sử dụng bàn phím",art:"keys",url:"/cong-cu/luyen-go/"},
   {title:"Khám phá thông tin trên Internet",art:"globe",tasks:[
     quiz("Em tìm thông tin",[
       ["rain","Dự báo mẫu cho thứ Hai có mưa dông. Lớp nên tổ chức lễ kết nạp Đội ở đâu?","Trong phòng học an toàn","Dưới gốc cây","Ngoài sân","Thông tin thời tiết giúp lớp chọn nơi tránh mưa dông."],
@@ -101,7 +101,7 @@ export const lessons = [
   ]},
   null, // Bài 11 is taught directly in PowerPoint.
   {title:"Tìm hiểu về thế giới tự nhiên",art:"rocket",url:"/cong-cu/kham-pha-tu-nhien/"},
-  {title:"Luyện tập sử dụng chuột",art:"mouse",url:"/cong-cu/luyen-chuot/?profile=mouse-vn-primary&book=mouse-basic-1_8-ctst3"},
+  {title:"Luyện tập sử dụng chuột",art:"mouse",url:"/cong-cu/luyen-chuot/"},
   {title:"Em thực hiện công việc như thế nào?",art:"robot",tasks:[
     route("Rô-bốt về đích","flag"),route("Nhặt sách","book"),
     order("Đánh răng","Chọn các việc nhỏ theo thứ tự khi đánh răng.",[

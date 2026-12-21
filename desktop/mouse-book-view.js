@@ -11,9 +11,8 @@ function MouseBookHelp() {
         className: "mouse-book-help-content",
         children: [
           jsx("p", { children: "Nháy vào vùng luyện hoặc nhấn một phím để bắt đầu. N chuyển mức, Q đóng bài." }),
-          jsx("p", { children: "Mỗi lượt bắt đầu với 100 điểm. Mỗi ¼ giây trừ 1 điểm (tối đa 30), mỗi lần trượt trừ 10 điểm (tối đa 40). Điểm mức là trung bình các lượt đã hoàn thành." }),
-          jsx("p", { children: "Xếp loại Tốt từ 85 điểm, Đạt từ 60 điểm. Dùng chuột hoặc trackpad để luyện đủ năm thao tác." }),
-          jsx("a", { href: "/cong-cu/luyen-chuot/", children: "Mở bài luyện chạm" }),
+          jsx("p", { children: "Mỗi mức có 10 lượt. Thao tác nhanh và chính xác để đạt điểm cao." }),
+          jsx("p", { children: "Màn hình cảm ứng dùng được ở mức 2 và 5. Dùng chuột để luyện đủ 5 mức." }),
         ],
       }),
     ],
@@ -21,7 +20,7 @@ function MouseBookHelp() {
 }
 
 function MouseBookPrompt({
-  status, lesson, result, elapsed, completedCount, totalLevels, isFinal, onNext, onSave,
+  status, lesson, result, elapsed, completedCount, totalLevels, isFinal, onNext,
 }) {
   if (status === "running") return null;
 
@@ -33,11 +32,10 @@ function MouseBookPrompt({
     message = isFinal
       ? "Đã hoàn thành " + completedCount + "/" + totalLevels + " mức · " + elapsed + " ở mức cuối"
       : "10 lượt · " + elapsed + " · Nhấn phím để sang mức sau";
-    actions = jsxs("div", {
+    actions = !isFinal && jsxs("div", {
       className: "mouse-book-result-actions",
       children: [
-        !isFinal && jsx("button", { type: "button", onClick: onNext, children: "Mức tiếp theo" }),
-        jsx("button", { type: "button", onClick: onSave, children: "Tải kết quả JSON" }),
+        jsx("button", { type: "button", onClick: onNext, children: "Mức tiếp theo" }),
       ],
     });
   } else if (status === "paused") {
@@ -57,7 +55,7 @@ function MouseBookPrompt({
 export function MouseBookView({
   frameRef, expanded, status, fullscreen, lesson, score, hits, targetCount, feedback,
   result, elapsed, completedCount, totalLevels, onStart, onPause, onResume,
-  onSkip, onNext, onReset, onFullscreen, onSave, onKeyDown, children,
+  onSkip, onNext, onReset, onFullscreen, onKeyDown, children,
 }) {
   const isFinal = lesson.number === totalLevels;
   const isComplete = status === "completed";
@@ -98,7 +96,7 @@ export function MouseBookView({
         "data-lesson": lesson.id,
         children: [
           children,
-          jsx(MouseBookPrompt, { status, lesson, result, elapsed, completedCount, totalLevels, isFinal, onNext, onSave }),
+          jsx(MouseBookPrompt, { status, lesson, result, elapsed, completedCount, totalLevels, isFinal, onNext }),
           jsx("p", { className: "mouse-book-feedback", role: "status", children: feedback }),
         ],
       }),

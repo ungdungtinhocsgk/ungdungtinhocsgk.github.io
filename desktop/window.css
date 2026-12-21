@@ -27,11 +27,6 @@
   box-shadow: 0 20px 60px #04112c73;
 }
 
-.app-window--tool {
-  grid-template-columns: 183px minmax(0, 1fr);
-  width: min(calc(100% - 48px), 1160px);
-}
-
 .app-window-title {
   display: flex;
   grid-column: 1 / -1;
@@ -60,33 +55,6 @@
 }
 
 .window-close-link:hover { background: #ab283b; color: #fff; }
-
-.app-directory {
-  display: grid;
-  align-content: start;
-  gap: 3px;
-  border-right: 1px solid var(--line);
-  padding: 12px 8px;
-  background: #f5f7fb;
-  font-size: 13px;
-}
-
-.app-directory a {
-  display: block;
-  padding: 7px 8px;
-  line-height: 1.35;
-}
-
-.app-directory a:hover,
-.app-directory [aria-current="page"] {
-  background: var(--accent-tint);
-  color: #184b86;
-}
-
-.app-directory [aria-current="page"] {
-  box-shadow: inset 2px 0 var(--accent);
-  font-weight: 650;
-}
 
 .app-window-content {
   min-width: 0;
@@ -171,17 +139,6 @@
 @media (max-width: 760px) {
   .window-page .desktop-header { height: 62px; padding-inline: 17px; }
   .app-window { width: calc(100% - 24px); margin: 6px auto; }
-  .app-window--tool { grid-template-columns: 1fr; }
-  .app-directory {
-    display: flex;
-    overflow-x: auto;
-    padding: 5px;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .app-directory a { white-space: nowrap; }
-  .app-directory [aria-current="page"] { box-shadow: inset 0 -2px var(--accent); }
   .window-taskbar { padding-inline-end: 6px; gap: 5px; }
   .window-taskbar nav { gap: 1px; }
   .window-taskbar nav a { width: 34px; padding: 2px; }
@@ -196,7 +153,7 @@
 }
 
 @media print {
-  .desktop-header, .window-taskbar, .app-directory, .window-close-link,
+  .desktop-header, .window-taskbar, .window-close-link,
   button, form, input, select, details { display: none !important; }
   .window-page { padding: 0; background: #fff; }
   .app-window, .app-window-content { display: block; width: auto; border: 0; box-shadow: none; padding: 0; }

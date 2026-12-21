@@ -1,9 +1,9 @@
+.typing-classroom-page { padding: 1px 0; }
 .typing-classroom-page .app-window {
   grid-template-columns: minmax(0, 1fr);
   width: min(calc(100% - 40px), 1080px);
 }
 
-.typing-classroom-page :is(.app-directory, .typing-general-intro, .reference-profiles, .typing-general-notes) { display: none; }
 .typing-classroom-page .app-window-content { padding: 0; }
 .typing-classroom-page .app-window-title h1 { display: flex; align-items: center; gap: 9px; }
 .typing-classroom-page .app-window-title .icon[data-icon="keyboard"] { color: var(--accent); }
@@ -217,9 +217,6 @@
 .classroom-metrics dt { color: #536178; font-size: 12px; }
 .classroom-metrics dd { margin: 2px 0 0; color: #214a83; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-@media (min-width: 761px) {
-  .typing-classroom-page .desktop-header { height: 64px; }
-}
 
 @media (max-width: 760px) {
   .typing-classroom-page .app-window { width: calc(100% - 20px); }

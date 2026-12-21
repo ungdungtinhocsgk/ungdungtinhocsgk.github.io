@@ -30,7 +30,7 @@ function metric(label, value) {
 
 export function TypingClassroom({
   lessons, lesson, progress, expectedFinger, status, elapsed, feedback, inputRef, formatTime,
-  onKeyDown, onSelect, onStart, onPause, onResume, onReset, onDownload, result,
+  onKeyDown, onSelect, onStart, onPause, onResume, onReset,
 }) {
   const completed = status === "completed";
   const locked = status === "running" || status === "paused";
@@ -90,7 +90,6 @@ export function TypingClassroom({
                     : jsx("button", { type: "button", className: "classroom-primary", onClick: action, children: actionLabel }),
                   locked && jsx("button", { type: "button", onClick: onReset, children: "Dừng bài" }),
                   completed && next && jsx("button", { type: "button", onClick: onStart, children: "Luyện lại" }),
-                  completed && result && jsx("button", { type: "button", onClick: onDownload, children: "Tải kết quả JSON" }),
                 ],
               }),
             ],
