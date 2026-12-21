@@ -1,11 +1,10 @@
 import { planets, animals, missionCrew, missionEquipment, stageLabels } from "./science-content.js?v=3";
 import { icon, character, part, rocket, planet, svg } from "./science-art.js";
-import { connectScienceDrag } from "./science-drag.js?v=4";
+import { connectScienceDrag } from "./science-drag.js?v=5";
 import { startFlight } from "./science-flight.js";
 
 const stage = document.querySelector("#science-stage");
 const feedback = document.querySelector("#science-feedback");
-const info = document.querySelector("#info");
 const games = {crew:"Hệ Mặt Trời", water:"Vòng tuần hoàn nước", animals:"Vòng đời động vật"};
 const names = ["Mercury","Venus","Earth","Mars","Jupiter","Saturn","Uranus","Neptune"];
 const animalRows = { butterfly:0, ladybug:0, frog:100, chicken:50, salmon:50, turtle:100 };
@@ -74,10 +73,6 @@ function train() {
     <div class="toolbar nw">
       <a class="round" href="/#tin-hoc-lop-3" aria-label="Về thư mục Tin học lớp 3" title="Về thư mục Tin học lớp 3">${icon("exit")}</a>
       ${control("sound", sound ? "Tắt âm thanh":"Bật âm thanh",sound ? "sound":"mute")}
-    </div>
-    <div class="toolbar ne">
-      ${control("rewards","Bảng nhãn dán khen thưởng","stickers")}
-      ${control("parents","Thông tin dành cho phụ huynh","parents")}
     </div>`;
 }
 
@@ -198,14 +193,7 @@ function arrive({index,score,hits}) {
     <button class="pill" data-action="destination">Chọn hành tinh khác</button></div>
     ${home()}${back("destination")}<span class="pilot">${character(pilot)}${missionCrew[pilot]} · ${hits} lần va chạm</span>`);
 }
-function rewards() {
-  return `${clouds}<div class="hills"></div><h2>Bảng nhãn dán khen thưởng</h2>
-    <div class="badges">${Object.entries(games).map(([key,title],i)=>`<button data-action="${key}" class="${awards[key]?"earned":""}">
-      ${icon(["astronaut","drop","adult"][i])}${stars(awards[key] || 0)}${title}</button>`).join("")}</div>
-    <p class="prompt">Hoàn thành mỗi trò chơi để nhận nhãn dán.</p>${back("home")}`;
-}
-
-const views = {home:train, crew, assembly, destination, observe, sort, animals:chooseAnimal, life:cycle, water:cycle, rewards};
+const views = {home:train, crew, assembly, destination, observe, sort, animals:chooseAnimal, life:cycle, water:cycle};
 function show(next, html) {
   clearTimeout(timer);
   flight?.stop();
@@ -254,7 +242,7 @@ function place(id, index) {
   const slot = stage.querySelector(`[data-slot="${index}"]`);
   slot.disabled = true;
   if (screen==="assembly") slot.innerHTML = picture(index);
-  if (screen==="sort") slot.querySelector("span").textContent = list[index].name;
+  if (screen==="sort") slot.lastElementChild.textContent = list[index].name;
   stage.querySelector(`[data-piece][data-item="${from}"]`).replaceWith(document.createElement("span"));
   stage.querySelector("[data-piece][aria-pressed=true]")?.setAttribute("aria-pressed","false");
   if (placed.size===list.length) {
@@ -296,7 +284,6 @@ stage.addEventListener("click", event=>{
     stage.querySelector(".readout").textContent = `${planets[index].name} · Hành tinh thứ ${index+1} tính từ Mặt Trời. ${planets[index].detail}`;
     return;
   }
-  if (action==="parents") return info.showModal();
   if (action==="pause") return flight.toggle();
   if (button.hasAttribute("data-piece")) return tap(button);
   if (slot!==undefined) {
@@ -319,7 +306,6 @@ stage.addEventListener("click", event=>{
   } else if (views[action]) show(action);
 });
 document.addEventListener("keydown",e=>{
-  if (info.open) return;
   if (e.key==="Escape" && screen!=="home") {
     e.preventDefault();
     show("home");
