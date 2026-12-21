@@ -79,7 +79,7 @@ export const lessons = [
       ["potato","Khoai tây",0],["carrot","Cà rốt",0],["grapes","Nho",1],["melon","Dưa hấu",1],["leaf","Rau cải",2],["broccoli","Súp lơ xanh",2]
     ])
   ]},
-  {title:"Sơ đồ hình cây",art:"tree",tasks:[
+  {title:"Sơ đồ hình cây. Tổ chức thông tin trong máy tính",art:"tree",tasks:[
     group("Cây thư mục","Xếp các tệp vào ba thư mục con của thư mục Học tập.",["Hình ảnh","Văn bản","Âm thanh"],[
       ["image","San truong.jpg",0],["picture","Binh minh.png",0],["paper","Bai tho.docx",1],["paper","Ghi chu.txt",1],["speaker","Tieng mua.wav",2],["music","Quoc ca.mp3",2]
     ]),

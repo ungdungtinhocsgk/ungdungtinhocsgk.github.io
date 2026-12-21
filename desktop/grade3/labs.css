@@ -78,3 +78,22 @@ form>div:last-child{display:flex;justify-content:end;gap:10px}
   .field{width:min(100%,60vh)}
   .commands button{white-space:normal}
 }
+/* Reserve space for the lesson banner and the feedback line. */
+@media (min-width: 1001px) {
+  .field {width:min(100%, max(315px, 100dvh - 385px))}
+  .garden {padding:14px}
+  .program {gap:clamp(8px,1.3vh,16px);padding:16px 24px}
+  .queue {height:clamp(63px,10vh,115px)}
+  .workspace {min-height:clamp(350px,100dvh - 335px,660px)}
+  .panes {min-height:220px}
+  .tree,.contents {max-height:clamp(220px,100dvh - 488px,532px)}
+}
+@media (min-width:700px) and (max-width:1000px) and (orientation:portrait) {
+  .field {width:min(27vh,50vw)}
+  .garden{padding:10px}
+  .program {gap:7px;padding:12px}
+  .queue {height:64px}
+  .workspace {min-height:0}
+  .panes {min-height:200px}
+  .tree,.contents {max-height:32vh}
+}

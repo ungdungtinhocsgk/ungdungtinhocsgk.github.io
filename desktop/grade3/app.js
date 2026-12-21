@@ -1,10 +1,10 @@
-import {lessons} from "./lessons.js";
+import {lessons} from "./lessons.js?v=2";
+import {pages, topics, lessonHeading, pageNumber, glossary} from "./book.js";
 import {practice} from "./practice.js";
 import {robot} from "./robot.js";
 import {files} from "./files.js";
 
 const page = document.querySelector("#page");
-const title = document.querySelector("#title");
 const back = document.querySelector("#back");
 const img = (name, alt="") => `<img draggable="false" src="/desktop/grade3/art/${name}.svg" alt="${alt}">`;
 const esc = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
@@ -18,26 +18,38 @@ try {
 } catch {}
 let actions;
 function catalogue(){
-  title.textContent="Tin học lớp 3";
   back.href="/#tin-hoc-lop-3";
   back.lastElementChild.textContent="Thư mục";
   page.className="catalogue";
-  page.innerHTML=`<section class="cover">
-    <div><span>KẾT NỐI TRI THỨC VỚI CUỘC SỐNG</span>
-    <h1>Trò chơi Tin học 3</h1>
-    <p>Chọn một bài để bắt đầu chơi.</p></div>
-    <div class="scenery">${img("kite")}${img("cloud")}${img("cloud")}${img("robot")}${img("books")}</div>
-    </section>
+  function row(n) {
+    const lesson = lessons[n];
+    const label = `Bài ${n}. ${lesson?.title ?? "Bài trình chiếu của em"}`;
+    const number = `<span class="number">${pages[n]}</span>`;
+    if (!lesson) {
+      return `<div class="entry offline"><span>${label} <small>PowerPoint</small></span>${number}</div>`;
+    }
+    const complete = lesson.tasks?.every((_, i) => done.has(key(n,i)));
+    const tick = complete ? '<em aria-label="Đã hoàn thành" title="Đã hoàn thành">✓</em>' : "";
+    return `<a class="entry" href="${esc(path(n))}" data-lesson="${n}"><span>${label}${tick}</span>${number}</a>`;
+  }
+  const sections = topics.map(({first, title}, index) => {
+    const end = topics[index+1]?.first ?? lessons.length;
+    const rows = Array.from({length:end-first}, (_,i) => row(first+i));
+    return `<h2 class="entry topic"><span>Chủ đề ${index+1}. ${title}</span><span class="number">${pages[first]}</span></h2>${rows.join("")}`;
+  });
+  const head = '<div class="entry table-head"><span></span><span class="number">Trang</span></div>';
+  page.innerHTML=`<h1>Mục lục</h1>
     <nav id="lessons" aria-label="Mục lục">
-    ${lessons.map((l,n)=>{
-      if(!l) return "";
-      const complete=l.tasks?.every((_,i)=>done.has(key(n,i)));
-      return `<a href="${esc(path(n))}" data-lesson="${n}" class="shade-${Math.floor((n-1)/4)}">
-        <span class="art">${img(l.art)}</span>
-        <span><small>Bài ${n} ${complete?'<em>✓ Đã xong</em>':""}</small><strong>${l.title}</strong></span>
-      </a>`;
-    }).join("")}</nav>
-    <footer><a href="https://olm.vn/thu-vien-so/doc-sach/sach.4484767641.4484767641" target="_blank" rel="noopener">Sách giáo khoa Tin học 3 ↗</a><a href="/third-party-notices.txt" target="_blank" rel="noopener">Minh hoạ và thư viện ↗</a></footer>`;
+      <div class="column">${head}${sections.slice(0,3).join("")}</div>
+      <div class="column">${head}${sections.slice(3).join("")}
+        <a class="entry terms" href="#thuat-ngu"><span>Bảng giải thích thuật ngữ</span><span class="number">75</span></a>
+      </div>
+    </nav>
+    ${pageNumber(4)}
+    <footer>
+      <a href="https://olm.vn/thu-vien-so/doc-sach/sach.4484767641.4484767641" target="_blank" rel="noopener">Sách giáo khoa Tin học 3</a>
+      <a href="/third-party-notices.txt" target="_blank" rel="noopener">Minh hoạ và thư viện</a>
+    </footer>`;
 }
 function render(){
   actions?.abort();
@@ -47,22 +59,31 @@ function render(){
   const lesson=lessons[n];
   const task=lesson?.tasks?.[i];
   window.scrollTo(0,0);
+  back.href="#muc-luc";
+  back.lastElementChild.textContent="Mục lục";
+  if(location.hash==="#thuat-ngu"){
+    document.title="Bảng giải thích thuật ngữ · Tin học 3";
+    page.className="glossary";
+    page.innerHTML=glossary();
+    return;
+  }
   if(!task){
     document.title="Trò chơi Tin học 3 · Kết nối tri thức";
     if(lesson?.url) location.replace(lesson.url);
     else catalogue();
     return;
   }
-  document.title=title.textContent=`Bài ${n} · ${lesson.title}`;
-  back.href="#muc-luc";
-  back.lastElementChild.textContent="Mục lục";
+  document.title=`Bài ${n} · ${lesson.title}`;
   page.className=`lesson ${task.kind}`;
-  page.innerHTML=`<nav class="tasks" aria-label="Bài tập">
+  page.innerHTML=`${lessonHeading(n,lesson.title)}
+    <nav class="tasks" aria-label="Bài tập">
     ${lesson.tasks.map((t,j)=>`<a href="${path(n,j)}" ${j===i?'aria-current="page"':""}>
       <b>${done.has(key(n,j))?"✓":j+1}</b>${t.label}</a>`).join("")}
+    <span class="practice-title">${img("practice")}${task.kind==="files"?"Thực hành":"Luyện tập"}</span>
     <button id="again" title="Làm lại bài tập">↺ Làm lại</button>
     </nav><section id="activity"></section>
-    <div class="feedback"><div role="status" id="note"></div><a id="next" hidden></a></div>`;
+    <div class="feedback"><div role="status" id="note"></div><a id="next" hidden></a></div>
+    ${pageNumber(pages[n])}`;
   const root=page.querySelector("#activity");
   const note=page.querySelector("#note");
   const next=page.querySelector("#next");

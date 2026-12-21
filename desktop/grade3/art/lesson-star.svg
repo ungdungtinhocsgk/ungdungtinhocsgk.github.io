@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 108">
+  <defs>
+    <path id="star" d="M43 11Q56-9 69 11L76 24Q79 29 85 30L99 32Q120 36 105 54L95 65Q91 69 92 75L94 90Q95 112 75 103L62 96Q56 93 50 96L37 103Q17 112 18 90L20 75Q21 69 17 65L7 54Q-8 36 13 32L27 30Q33 29 36 24Z"/>
+  </defs>
+  <use href="#star" fill="#ff6190"/>
+  <use href="#star" transform="translate(4.48 4.32) scale(.92)" fill="none" stroke="#ffb4c7" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="2.5 3.4"/>
+</svg>
