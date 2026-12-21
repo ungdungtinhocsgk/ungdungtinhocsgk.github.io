@@ -8,10 +8,10 @@
   <link rel="canonical" href="https://ungdungtinhocsgk.github.io/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/desktop/shell.css">
-  <link rel="stylesheet" href="/desktop/home.css?v=6">
+  <link rel="stylesheet" href="/desktop/home.css?v=7">
   <title>Công cụ Tin học</title>
-  <script src="/desktop/home.js?v=3" defer></script>
-  <noscript><style>.desktop-actions, .taskbar, .window-actions, .folder-toolbar, .sidebar { display: none !important; } .folder-layout { grid-template-columns: 1fr !important; } .app-card[hidden] { display: grid !important; }</style></noscript>
+  <script src="/desktop/home.js?v=4" defer></script>
+  <noscript><style>.desktop-actions, .taskbar, .window-actions, .folder-toolbar, .sidebar { display: none !important; } .folder-layout { grid-template-columns: 1fr !important; }</style></noscript>
 </head>
 <body>
   <header class="desktop-header">
@@ -21,10 +21,6 @@
 
   <main class="desktop">
     <nav class="desktop-actions" aria-label="Lối tắt trên màn hình">
-      <button class="shortcut" type="button" data-open="ung-dung">
-        <span class="folder-art" aria-hidden="true"><i class="icon" data-icon="grid"></i></span>
-        <span>Ứng dụng</span>
-      </button>
       <button class="shortcut" type="button" data-open="tin-hoc-lop-3" aria-current="true">
         <span class="folder-art folder-art--school" aria-hidden="true"><i class="icon" data-icon="book"></i></span>
         <span>Tin học lớp 3</span>
@@ -68,7 +64,6 @@
       <div class="folder-layout">
         <nav class="sidebar" aria-label="Thư mục và liên kết">
           <p class="sidebar-heading">Thư mục</p>
-          <button type="button" data-open="ung-dung"><i class="icon" data-icon="folder" aria-hidden="true"></i>Ứng dụng</button>
           <button type="button" data-open="tin-hoc-lop-3" aria-current="true"><i class="icon" data-icon="folder" aria-hidden="true"></i>Tin học lớp 3</button>
           <p class="sidebar-heading sidebar-heading--links">Liên kết</p>
           <a href="/huong-dan/"><i class="icon" data-icon="book" aria-hidden="true"></i>Hướng dẫn</a>
@@ -78,32 +73,23 @@
 
         <div class="folder-content">
           <h1 id="folder-heading" tabindex="-1">Tin học lớp 3</h1>
-          <p id="folder-description" class="folder-description">Các bài thực hành và trò chơi Tin học dành cho lớp 3.</p>
+          <p id="folder-description" class="folder-description">Kết nối tri thức với cuộc sống</p>
 
           <div id="app-list" class="app-list">
             <a class="app-card app-card--feature" href="/cong-cu/bai-tap-lop-3/" data-folder="tin-hoc-lop-3" data-search="Bài tập Kết nối tri thức Thư mục Tệp Rô-bốt Robot Internet">
               <span class="app-art book-art" aria-hidden="true"></span>
               <span class="app-text">
                 <strong>Trò chơi Tin học 3</strong>
-                <span>Kết nối tri thức · Trò chơi theo 15 bài học</span>
+                <span>Mục lục 15 bài học</span>
               </span>
               <span class="launch-label">Mở trò chơi <i class="icon" data-icon="out" aria-hidden="true"></i></span>
             </a>
 
-            <a class="app-card app-card--feature" href="/cong-cu/luyen-chuot/" data-search="Luyện chuột Basic Mouse Skills" data-folder="tin-hoc-lop-3">
-              <span class="app-art mouse-art" aria-hidden="true"><span class="mouse-body"></span></span>
-              <span class="app-text">
-                <strong>Mouse Skill</strong>
-                <span>Luyện di chuyển, nháy, nháy đúp, nháy phải và kéo thả.</span>
-              </span>
-              <span class="launch-label">Mở ứng dụng <i class="icon" data-icon="out" aria-hidden="true"></i></span>
-            </a>
-
-            <a class="app-card app-card--feature" href="/cong-cu/luyen-go/" data-folder="tin-hoc-lop-3">
+            <a class="app-card app-card--feature" href="/cong-cu/luyen-go/" data-search="Kiran’s Typing Tutor gõ phím" data-folder="tin-hoc-lop-3">
               <span class="app-art keyboard-art" aria-hidden="true"><i class="icon" data-icon="keyboard"></i></span>
               <span class="app-text">
                 <strong>Luyện gõ</strong>
-                <span>Đặt tay đúng vị trí và luyện sáu bài gõ phím có gợi ý ngón tay.</span>
+                <span>Bài 5 · Sử dụng bàn phím</span>
               </span>
               <span class="launch-label">Mở ứng dụng <i class="icon" data-icon="out" aria-hidden="true"></i></span>
             </a>
@@ -117,68 +103,25 @@
               <span class="launch-label">Mở trò chơi <i class="icon" data-icon="out" aria-hidden="true"></i></span>
             </a>
 
-            <a class="app-card" href="/cong-cu/bai-tap-lop-3/" data-folder="ung-dung" hidden>
-              <span class="app-art book-art" aria-hidden="true"></span>
-              <span class="app-text"><strong>Trò chơi Tin học 3</strong></span>
-              <i class="icon app-arrow" data-icon="out" aria-hidden="true"></i>
-            </a>
-            <a class="app-card" href="/cong-cu/luyen-chuot/" data-search="Luyện chuột Basic Mouse Skills" data-folder="ung-dung" hidden>
-              <span class="app-art app-art--violet" aria-hidden="true"><i class="icon" data-icon="mouse"></i></span>
-              <span class="app-text"><strong>Mouse Skill</strong></span>
-              <i class="icon app-arrow" data-icon="out" aria-hidden="true"></i>
-            </a>
-            <a class="app-card" href="/cong-cu/luyen-go/" data-folder="ung-dung" hidden>
-              <span class="app-art app-art--blue" aria-hidden="true"><i class="icon" data-icon="keyboard"></i></span>
-              <span class="app-text"><strong>Luyện gõ</strong></span>
-              <i class="icon app-arrow" data-icon="out" aria-hidden="true"></i>
-            </a>
-            <a class="app-card" href="/cong-cu/kham-pha-tu-nhien/" data-folder="ung-dung" data-search="Khám phá tự nhiên Tìm hiểu về thế giới tự nhiên" hidden>
-              <span class="app-art science-art" data-double-click-icon title="Nháy đúp để mở trò chơi" aria-hidden="true"></span>
-              <span class="app-text"><strong>Kids Games Learning Science</strong></span>
-              <i class="icon app-arrow" data-icon="out" aria-hidden="true"></i>
-            </a>
-            <a class="app-card" href="/cong-cu/lat-hinh/" data-folder="ung-dung" hidden>
-              <span class="app-art app-art--rose" aria-hidden="true"><i class="icon" data-icon="blocks"></i></span>
-              <span class="app-text"><strong>Lật hình tìm cặp</strong></span>
-              <i class="icon app-arrow" data-icon="out" aria-hidden="true"></i>
-            </a>
-            <a class="app-card" href="/cong-cu/noi-o/" data-folder="ung-dung" hidden>
-              <span class="app-art app-art--amber" aria-hidden="true"><i class="icon" data-icon="squares"></i></span>
-              <span class="app-text"><strong>Nối cạnh chiếm ô</strong></span>
-              <i class="icon app-arrow" data-icon="out" aria-hidden="true"></i>
-            </a>
-            <a class="app-card" href="/cong-cu/nhat-que/" data-folder="ung-dung" hidden>
-              <span class="app-art app-art--green" aria-hidden="true"><i class="icon" data-icon="layers"></i></span>
-              <span class="app-text"><strong>Nhặt que trên cùng</strong></span>
-              <i class="icon app-arrow" data-icon="out" aria-hidden="true"></i>
-            </a>
-            <a class="app-card" href="/cong-cu/tim-diem-khac/" data-folder="ung-dung" hidden>
-              <span class="app-art app-art--blue" aria-hidden="true"><i class="icon" data-icon="scan"></i></span>
-              <span class="app-text"><strong>Tìm điểm khác nhau</strong></span>
-              <i class="icon app-arrow" data-icon="out" aria-hidden="true"></i>
-            </a>
-            <a class="app-card" href="/cong-cu/logo/" data-folder="ung-dung" hidden>
-              <span class="app-art app-art--green" aria-hidden="true"><i class="icon" data-icon="draw"></i></span>
-              <span class="app-text"><strong>Rùa vẽ hình Logo</strong></span>
-              <i class="icon app-arrow" data-icon="out" aria-hidden="true"></i>
-            </a>
-            <a class="app-card" href="/cong-cu/ti-le-vang/" data-folder="ung-dung" hidden>
-              <span class="app-art app-art--violet" aria-hidden="true"><i class="icon" data-icon="pentagon"></i></span>
-              <span class="app-text"><strong>Khám phá tỉ lệ vàng</strong></span>
-              <i class="icon app-arrow" data-icon="out" aria-hidden="true"></i>
+            <a class="app-card app-card--feature" href="/cong-cu/luyen-chuot/" data-search="Luyện chuột Basic Mouse Skills" data-folder="tin-hoc-lop-3">
+              <span class="app-art mouse-art" aria-hidden="true"><span class="mouse-body"></span></span>
+              <span class="app-text">
+                <strong>Mouse Skill</strong>
+                <span>Bài 13 · Luyện tập sử dụng chuột</span>
+              </span>
+              <span class="launch-label">Mở ứng dụng <i class="icon" data-icon="out" aria-hidden="true"></i></span>
             </a>
           </div>
           <p id="no-apps" class="no-apps" hidden>Không tìm thấy ứng dụng phù hợp.</p>
         </div>
       </div>
 
-      <footer class="window-status" id="item-count" aria-live="polite">3 ứng dụng</footer>
+      <footer class="window-status" id="item-count" aria-live="polite">4 ứng dụng</footer>
     </section>
 
     <nav id="start-panel" class="start-panel" aria-label="Bắt đầu" hidden>
       <strong>Công cụ Tin học</strong>
       <div class="start-folders">
-        <button type="button" data-open="ung-dung"><span class="folder-art" aria-hidden="true"><i class="icon" data-icon="grid"></i></span>Ứng dụng</button>
         <button type="button" data-open="tin-hoc-lop-3"><span class="folder-art folder-art--school" aria-hidden="true"><i class="icon" data-icon="book"></i></span>Tin học lớp 3</button>
       </div>
       <a href="/huong-dan/"><i class="icon" data-icon="book" aria-hidden="true"></i>Hướng dẫn</a>
@@ -191,10 +134,7 @@
         <i class="icon start-mark" data-icon="grid" aria-hidden="true"></i><span class="start-label">Bắt đầu</span>
       </button>
       <nav class="taskbar-icons" aria-label="Lối tắt trên thanh tác vụ">
-        <button class="task-icon" type="button" id="task-folder" aria-label="Trình quản lý tệp" title="Trình quản lý tệp" aria-controls="explorer" aria-expanded="true">
-          <span class="folder-art" aria-hidden="true"></span>
-        </button>
-        <button class="task-icon" type="button" data-open="tin-hoc-lop-3" aria-label="Tin học lớp 3" title="Tin học lớp 3">
+        <button class="task-icon" type="button" id="task-folder" aria-label="Tin học lớp 3" title="Tin học lớp 3" aria-controls="explorer" aria-expanded="true">
           <span class="folder-art folder-art--school" aria-hidden="true"><i class="icon" data-icon="book"></i></span>
         </button>
         <a class="task-icon" href="/huong-dan/" aria-label="Hướng dẫn" title="Hướng dẫn"><span class="shortcut-art shortcut-art--guide" aria-hidden="true"><i class="icon" data-icon="book"></i></span></a>

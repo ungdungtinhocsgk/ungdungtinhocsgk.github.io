@@ -1,20 +1,8 @@
 const desktopId = "man-hinh";
 const defaultFolder = "tin-hoc-lop-3";
-const folders = {
-  "tin-hoc-lop-3": {
-    title: "Tin học lớp 3",
-    description: "Các bài thực hành và trò chơi Tin học dành cho lớp 3.",
-  },
-  "ung-dung": {
-    title: "Ứng dụng",
-    description: "Công cụ luyện tập Tin học.",
-  },
-};
 
 const explorer = document.querySelector("#explorer");
 const heading = document.querySelector("#folder-heading");
-const folderLocation = document.querySelector("#folder-location");
-const description = document.querySelector("#folder-description");
 const search = document.querySelector("#search");
 const appCards = Array.from(document.querySelectorAll(".app-card"));
 const noApps = document.querySelector("#no-apps");
@@ -24,7 +12,6 @@ const taskFolder = document.querySelector("#task-folder");
 const maximize = document.querySelector("#maximize");
 const startButton = document.querySelector("#start-button");
 const startPanel = document.querySelector("#start-panel");
-let currentFolder = defaultFolder;
 
 function normalize(text) {
   return text.toLocaleLowerCase("vi").normalize("NFD")
@@ -37,8 +24,7 @@ function filterApps() {
 
   for (const card of appCards) {
     const text = card.querySelector(".app-text").textContent;
-    const isMatch = card.dataset.folder === currentFolder
-      && normalize(text + " " + (card.dataset.search ?? "")).includes(query);
+    const isMatch = normalize(text + " " + (card.dataset.search ?? "")).includes(query);
     card.hidden = !isMatch;
     matches += Number(isMatch);
   }
@@ -52,7 +38,7 @@ function setWindowVisible(visible) {
   taskFolder.setAttribute("aria-expanded", String(visible));
 
   for (const shortcut of shortcuts) {
-    if (visible && shortcut.dataset.open === currentFolder) {
+    if (visible && shortcut.dataset.open === defaultFolder) {
       shortcut.setAttribute("aria-current", "true");
     } else {
       shortcut.removeAttribute("aria-current");
@@ -81,22 +67,16 @@ function showLocation(location) {
     return;
   }
 
-  if (location !== currentFolder) {
-    currentFolder = location;
-    search.value = "";
-  }
-
-  const folder = folders[currentFolder];
-  heading.textContent = folder.title;
-  folderLocation.textContent = folder.title;
-  description.textContent = folder.description;
   filterApps();
   setWindowVisible(true);
 }
 
 function readLocation() {
-  const hash = window.location.hash.slice(1);
-  return hash === desktopId || Object.hasOwn(folders, hash) ? hash : defaultFolder;
+  // Keep old bookmarks pointing at the single Grade 3 folder.
+  if (window.location.hash === "#ung-dung") {
+    window.history.replaceState(null, "", `#${defaultFolder}`);
+  }
+  return window.location.hash === `#${desktopId}` ? desktopId : defaultFolder;
 }
 
 function navigate(location) {
@@ -107,7 +87,7 @@ function navigate(location) {
   showLocation(location);
 
   if (location === desktopId) {
-    document.querySelector(`.desktop-actions [data-open="${currentFolder}"]`).focus();
+    document.querySelector(`.desktop-actions [data-open="${defaultFolder}"]`).focus();
   } else {
     heading.focus();
   }
@@ -141,7 +121,7 @@ maximize.addEventListener("click", () => setMaximized(!explorer.classList.contai
 taskFolder.addEventListener("click", () => {
   setStartOpen(false);
   if (readLocation() === desktopId) {
-    navigate("ung-dung");
+    navigate(defaultFolder);
     return;
   }
   setWindowVisible(explorer.hidden);
