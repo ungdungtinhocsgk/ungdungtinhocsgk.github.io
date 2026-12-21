@@ -175,3 +175,12 @@ SOFTWARE.
 end of terms and conditions
 
 The licenses of externally maintained libraries from which parts of the Software is derived are listed [here](https://github.com/rolldown/rolldown/blob/main/THIRD-PARTY-LICENSE).
+
+Bài tập Tin học 3
+Original exercises aligned to Tin học 3, Kết nối tri thức với cuộc sống
+https://olm.vn/thu-vien-so/doc-sach/sach.4484767641.4484767641
+
+Twemoji 14.0.2 graphics in desktop/grade3/art © Twitter, Inc. and other contributors
+https://github.com/twitter/twemoji/tree/v14.0.2/assets/svg
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ (desktop/grade3/art/LICENSE.txt)
+Original SVGs, filenames changed.

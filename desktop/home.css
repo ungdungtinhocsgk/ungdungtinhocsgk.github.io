@@ -611,3 +611,12 @@
   .folder-search { grid-column: 1 / -1; gap: 4px; padding: 0 5px; }
   .app-list { grid-template-columns: 1fr; }
 }
+
+.book-art { background: #e6f2ff url("./grade3/art/books.svg") center / 78% no-repeat; }
+.app-card--feature .book-art { width:72px; height:72px; }
+@media (min-width:921px) and (max-height:900px) {
+  .app-card--feature { min-height:84px; padding:10px; }
+  .app-card--feature .app-art { width:58px; height:58px; }
+  .folder-content { padding:20px 26px; }
+  .folder-description { margin:6px 0 14px; }
+}
