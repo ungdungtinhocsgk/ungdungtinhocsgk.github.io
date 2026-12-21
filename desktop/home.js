@@ -1,6 +1,7 @@
 const desktopId = "man-hinh";
 const defaultFolder = "tin-hoc-lop-3";
 
+let activeFolder = defaultFolder;
 const explorer = document.querySelector("#explorer");
 const heading = document.querySelector("#folder-heading");
 const search = document.querySelector("#search");
@@ -24,7 +25,7 @@ function filterApps() {
 
   for (const card of appCards) {
     const text = card.querySelector(".app-text").textContent;
-    const isMatch = normalize(text + " " + (card.dataset.search ?? "")).includes(query);
+    const isMatch = card.dataset.folder === activeFolder && normalize(text + " " + (card.dataset.search ?? "")).includes(query);
     card.hidden = !isMatch;
     matches += Number(isMatch);
   }
@@ -38,7 +39,7 @@ function setWindowVisible(visible) {
   taskFolder.setAttribute("aria-expanded", String(visible));
 
   for (const shortcut of shortcuts) {
-    if (visible && shortcut.dataset.open === defaultFolder) {
+    if (visible && shortcut.dataset.open === activeFolder) {
       shortcut.setAttribute("aria-current", "true");
     } else {
       shortcut.removeAttribute("aria-current");
@@ -67,12 +68,18 @@ function showLocation(location) {
     return;
   }
 
+  if (activeFolder !== location) search.value = "";
+  activeFolder = location;
+  const name = "Tin học lớp " + location.at(-1);
+  heading.textContent = document.querySelector("#folder-location").textContent = name;
+  taskFolder.title = name;
+  taskFolder.setAttribute("aria-label", name);
   filterApps();
   setWindowVisible(true);
 }
 
 function readLocation() {
-  // Keep old bookmarks pointing at the single Grade 3 folder.
+  if (window.location.hash === "#tin-hoc-lop-4") return "tin-hoc-lop-4";
   if (window.location.hash === "#ung-dung") {
     window.history.replaceState(null, "", `#${defaultFolder}`);
   }
@@ -87,7 +94,7 @@ function navigate(location) {
   showLocation(location);
 
   if (location === desktopId) {
-    document.querySelector(`.desktop-actions [data-open="${defaultFolder}"]`).focus();
+    document.querySelector(`.desktop-actions [data-open="${activeFolder}"]`).focus();
   } else {
     heading.focus();
   }
@@ -121,7 +128,7 @@ maximize.addEventListener("click", () => setMaximized(!explorer.classList.contai
 taskFolder.addEventListener("click", () => {
   setStartOpen(false);
   if (readLocation() === desktopId) {
-    navigate(defaultFolder);
+    navigate(activeFolder);
     return;
   }
   setWindowVisible(explorer.hidden);

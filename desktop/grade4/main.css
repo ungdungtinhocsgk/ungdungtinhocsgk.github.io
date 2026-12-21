@@ -1,0 +1,33 @@
+@import "./labs.css";
+@import "./typing.css";
+@import "./studio.css";
+@import "./media.css";
+:root {--pink:#e33567}
+#lessons .column{align-content:start}
+.book-note{text-align:center;margin-top:24px;color:#52708b}
+.lesson{grid-template-columns:minmax(0,1fr)}
+.lesson .badge{font-size:calc(var(--badge)*.31)}
+.lesson .drawing{width:42px;height:42px;flex:none}
+#page.wide {--pad:16px;--badge:64px;gap:5px;padding-bottom:31px;grid-template-rows:auto auto 1fr auto}
+.wide .lesson-name{padding:10px 0 7px 80px}
+.wide .lesson-name h1{font-size:clamp(21px,2vw,26px)}
+.wide .tasks{margin:0 0 3px}
+.wide .tasks a{font-size:15px;min-height:34px;padding-block:3px}
+.wide .practice-title {font-size:17px}
+.wide .feedback{min-height:38px;font-size:15px;padding:5px 12px}
+.wide #next{padding:5px 10px}
+.wide .page-number{bottom:3px;height:22px}
+.wide #activity{align-content:stretch}
+.wide #again{min-height:34px;padding:5px 10px}
+#activity button{touch-action:manipulation}
+#activity [data-card]{touch-action:none}
+#activity dialog {border:1px solid #a2b6d6;border-radius:12px;padding:20px;color:#16375a;max-width:min(92vw,630px)}
+#activity dialog::backdrop{background:#13274377}
+#activity dialog h2{margin-bottom:1em}
+#activity dialog button{margin:3px}
+@media(max-width:950px){
+ .wide .practice-title{display:none}
+ .wide .tasks{gap:2px}
+ .wide .tasks a{font-size:14px;padding:3px 6px}
+ .wide .lesson-name{padding-bottom:12px}
+}

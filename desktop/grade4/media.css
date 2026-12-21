@@ -1,0 +1,15 @@
+.cinema{display:grid;grid-template-columns:19% 1fr;align-items:center;gap:12px;padding:12px;background:#e6f4ff;border:1px solid #b7d2ef}
+.media-files{display:grid;align-content:center;gap:9px;text-align:left}
+.media-files button{font-size:15px;color:#1a436b}
+.media-files .movie{display:grid;justify-items:center;background:#c6e8ff;padding:16px 4px}
+.movie img,.poster img{height:74px;width:94px}
+.theatre{background:#111827;border-radius:10px;overflow:hidden;color:white;height:calc(100dvh - 275px);min-height:330px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.poster{text-align:center;display:grid;gap:15px;justify-items:center}
+.theatre video{width:100%;min-height:0;flex:1;object-fit:contain;background:#05080e}
+.screen-tools{background:linear-gradient(#cce3fa,#f3faff);width:100%;color:#183969;text-align:center;padding:4px 0 8px}
+.screen-tools>input{width:97%}
+.screen-tools>div{display:flex;gap:4px;align-items:center;justify-content:center}
+.screen-tools button{background:linear-gradient(white,#afd2fd);border:1px solid #799cca;border-radius:28px;min-height:36px;padding:5px 11px}
+.screen-tools [data-act=play],.screen-tools button[aria-pressed=true]{background:#0b62b6;color:white;border:2px solid white;box-shadow:0 0 0 1px #3977ac}
+.screen-tools [data-act=play]{height:44px;width:44px}
+@media(orientation:portrait){.cinema{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:5px}.media-files{grid-template-columns:repeat(3,1fr)}.media-files .movie{padding:5px}.movie img{height:40px}.theatre{height:100%;max-height:calc(100dvh - 350px)}}

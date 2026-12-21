@@ -1,0 +1,47 @@
+.tutor{background:linear-gradient(135deg,#40599d,#6972ab 48%,#354f90);border:3px ridge #9bb2d6;color:white;padding:14px}
+.welcome{display:grid;align-content:center;justify-items:center;gap:18px}
+.welcome h2{font-size:clamp(32px,4vw,54px);color:#ffed93;text-shadow:1px 2px 2px #225}
+.welcome>div{display:flex;gap:20px}
+.welcome button{display:grid;justify-items:center;gap:15px;min-width:200px;padding:22px;font-size:19px;color:#1b3672}
+.welcome img{width:94px;height:94px}
+.welcome a,.leftbar button{background:#233c79;color:white;border:1px solid #d5e2fc;border-radius:6px;padding:8px 26px}
+.leftbar button:enabled:hover{background:#194195}
+.typing-area{display:grid;grid-template-columns:172px minmax(0,1fr) 125px;gap:15px;align-items:center;min-height:410px}
+.leftbar,.rightbar,.tmain{display:grid;gap:12px;justify-items:stretch}
+.leftbar h2,.leftbar label,.stats span{color:#fff3a6}
+.leftbar select{width:100%;font:600 14px Arial;padding:9px 2px;color:white;background:#204d93;border:2px inset #9aa3cc;display:block}
+.lh,.rh{width:96px;justify-self:center;background:#152858;border-radius:50%}
+.lh svg,.rh svg{display:block}
+.stats{display:grid;gap:10px;text-align:center;font-size:14px}
+.stats b{display:block;background:#233e76;border-radius:50%;color:white;padding:6px;font-size:17px}
+.clue{display:grid;place-items:center;font:bold clamp(36px,7vh,72px) Arial;color:white}
+.clue i,.clue img{width:75px;height:75px;border-radius:15px}
+.sample,.entered{white-space:pre-wrap;background:#fff;min-height:54px;color:#182b48;border:2px inset #bfcbdc;font:bold clamp(18px,2vw,26px)/1.25 monospace;padding:10px}
+.sample .now{background:#183972;color:white}
+.sample .done{color:#7c9785}
+.entered{background:#fff4b7}
+.entered b{color:#b21123}
+.keyboard{display:grid;gap:4px;padding:9px;background:#2e4479}
+.keyboard>div{display:flex;gap:3px}
+.keyboard button{flex:1 1 0;min-width:0;padding:2px;font-size:clamp(12px,1.2vw,17px);min-height:clamp(30px,5vh,50px);border-radius:3px;border:2px outset #c9d4eb;color:#172e52;background:linear-gradient(120deg,#fff,#b8c9e8)}
+.keyboard button:disabled{opacity:.8}
+.keyboard .long{flex-grow:1.7;font-size:13px}
+.keyboard .space{flex-grow:7}
+.keyboard button.lit,.keyboard button.lit:hover{background:#238440;border:2px solid #c4ffa9;color:#fff}
+.keyboard button.held{outline:3px solid gold}
+.typing dialog p{margin-bottom:15px}
+@media(max-width:960px){
+ .typing-area{grid-template-columns:1fr;gap:10px;align-content:center}
+ .leftbar,.rightbar{display:flex;align-items:center;justify-content:space-between}
+ .stats{display:flex;flex:1;justify-content:space-around}
+ .stats span{min-width:16%}
+ .lh,.rh{width:65px}
+ .keyboard button{min-height:42px}
+ .leftbar h2{font-size:19px}
+}
+@media(max-height:760px) and (orientation:landscape){
+ .keyboard button{min-height:30px}
+ .typing-area,.tmain{gap:6px}
+ .sample,.entered{min-height:44px;padding:5px}
+ .clue i,.clue img{height:48px;width:48px}
+}

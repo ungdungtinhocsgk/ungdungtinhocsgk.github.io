@@ -1,0 +1,93 @@
+.editor{display:grid;grid-template-rows:43px minmax(0,1fr);height:calc(100dvh - 223px);min-height:402px;background:#e8effb;border:1px solid #a2bada;font-size:14px;user-select:none}
+.editor button,.studio dialog button{min-height:32px;padding:5px 10px;border-radius:6px}
+.toolbar,.runbar,.addbar,.cast,.library,.model{display:flex;align-items:center;gap:7px}
+.toolbar{background:#416ccc;color:white;padding:4px 9px}
+.toolbar b{background:#ffffff26;border:1px solid #ffffff66;border-radius:7px;padding:4px 20px}
+.toolbar button{background:transparent;border:0}
+.toolbar button:enabled:hover{background:#284a9c}
+.toolbar a{font-size:24px;margin-left:auto;padding:0 8px}
+.coding{display:grid;grid-template-columns:94px 21% minmax(0,1fr) 38%;gap:1px;background:#c7d6e9;min-height:0}
+.coding>*{background:white;min-width:0;overflow:auto}
+.categories button{display:grid;justify-items:center;gap:3px;width:100%;font-size:12px;padding:8px 2px;border:0;border-radius:0}
+.categories i{height:21px;width:21px;border-radius:50%;background:var(--color)}
+.categories button[aria-pressed=true]{background:#e4efff}
+.g0{--color:#387fdf}.g1{--color:#8558d5}.g2{--color:#bd49b8}.g3{--color:#f3a00b}.g4{--color:#ef8513}.g5{--color:#0b995f}
+.palette{padding:14px 10px}
+.palette strong{display:block;font-size:16px;margin-bottom:12px}
+#activity .palette button{border:none;padding:0;display:block;background:transparent;text-align:left;margin-bottom:12px;touch-action:none}
+.workspace4{position:relative;background:radial-gradient(#cdd7e2 .9px,white 1px) 0 0 / 17px 17px;padding:16px}
+.workspace4.over{outline:3px solid #5bae30;outline-offset:-3px}
+.stack{padding-bottom:40px}
+.brick{display:inline-block;position:relative;padding:7px 11px;line-height:1.25;min-height:32px;background:var(--color);border:1px solid #0002;color:white;text-shadow:0 1px 2px #0004;border-radius:6px;font:bold 14px/1.3 Arial;cursor:grab;touch-action:none;user-select:none}
+.brick:after{content:"";position:absolute;bottom:-5px;left:14px;border-radius:0 0 5px 5px;width:24px;height:5px;background:var(--color);z-index:1}
+.brick.g3{border-radius:23px 23px 5px 5px;padding-top:12px}
+.brick b,.brick input{font:600 13px Arial;color:#254469;border:none;background:white;padding:3px 7px;border-radius:18px;text-shadow:none;display:inline-block;text-align:center}
+.brick input{width:48px;appearance:textfield;user-select:auto}
+.brick input::-webkit-inner-spin-button{appearance:none}
+.brick:hover{filter:brightness(1.07)}
+.line{display:flex;align-items:center;gap:6px;position:relative}
+.line.before{border-top:3px solid #4eb6ed}
+.running .brick{box-shadow:0 0 0 3px #ffd539}
+.line button{border:none;font-size:17px;color:#758396;background:transparent}
+.empty{font-size:16px;color:#516886;padding:32px 12px;border:2px dashed #afc7e3;background:#ffffffad;text-align:center;border-radius:10px}
+.copy4{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;box-shadow:0 5px 15px #0003}
+.stage-side{display:grid;grid-template-rows:36px minmax(0,1fr) 69px 38px;justify-items:center;padding:4px 9px;background:#edf3fe;container-type:size}
+.runbar{justify-self:stretch}
+.runbar button{font-size:26px;border:0;background:transparent;height:34px;line-height:1;padding:0 5px}
+.runbar [data-run]{color:green;font-size:31px}
+.runbar [data-stop]{color:#e63e51}
+.runbar [data-expand]{margin-left:auto}
+.stage{position:relative;align-self:center;width:min(100%,calc((100cqh - 151px)*1.3333));aspect-ratio:4/3;overflow:hidden;background:white;border:1px solid #aac1dc;border-radius:6px;touch-action:none;container-type:inline-size}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.actor{position:absolute;width:15%;pointer-events:none;will-change:transform}
+.actor svg{width:100%;display:block}
+.treasure{position:absolute;transform:translate(-50%,-50%);color:#ffca23;font-size:11cqw;text-shadow:0 2px #b55004;-webkit-text-stroke:1.5px #cc7c00}
+.bubble{position:absolute;background:white;padding:1.8% 3%;border:2px solid #b9c2cd;border-radius:17px;font-size:3.2cqw;transform:translateX(-50%)}
+.stage-side.theater{position:fixed;inset:0;z-index:90;grid-template-rows:44px 1fr;background:#122343}
+.theater .stage{width:min(100%,calc((100cqh - 45px)*1.3333))}
+.theater .addbar,.theater .cast{display:none}
+.theater [data-expand]{color:#9ad2ff}
+.cast{padding:4px;justify-self:stretch;overflow:auto;gap:12px}
+.cast>div{position:relative}
+.cast [data-actor]{display:grid;justify-items:center;line-height:1.1;font-size:12px;min-width:76px;white-space:nowrap}
+.cast [aria-pressed=true]{background:#d6e8ff;border-color:#4073da}
+.cast svg{width:35px;height:32px}
+.cast [data-delete]{position:absolute;right:-6px;top:-3px;background:#386cd6;border-radius:50%;min-height:22px;height:22px;width:22px;color:white;font-size:17px;padding:0;line-height:1}
+.cast [data-delete]:enabled:hover{background:#ce384c}
+.addbar{align-self:center}
+.addbar button{color:#1b4c9a}
+.library{flex-wrap:wrap}
+.library svg{width:68px;height:56px;display:block;margin:auto}
+.model{align-items:start;margin:18px 0;gap:18px}
+.model .brick{font-size:13px;min-height:20px;padding:4px 8px}
+.studio dialog{max-height:88dvh;overflow:auto}
+.studio dialog h3{font-size:16px;margin-bottom:6px}
+.studio dialog .dismiss{float:right}
+.upload{color:#154680;display:block;margin:15px 0}
+.upload input{display:block;margin:6px 0}
+.local{margin:7px 0 18px}
+@media(max-height:760px) and (orientation:landscape){
+ .editor{height:calc(100dvh - 218px)}
+ .categories button{padding:5px 2px}
+}
+@media(orientation:portrait){
+ .editor{height:calc(100dvh - 248px);min-height:600px}
+ .coding{grid-template-columns:95px 34% 1fr;grid-template-rows:minmax(0,1fr) 44%}
+ .stage-side{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 36%;grid-template-rows:35px minmax(0,1fr) 42px}
+ .stage{grid-row:2/4;width:min(100%,calc((100cqh - 38px)*1.333))}
+ .stage-side:not(.theater) .runbar{grid-column:1/-1}
+ .cast{grid-row:2;grid-column:2;flex-wrap:wrap;justify-content:center}
+ .addbar{grid-column:2;grid-row:3;font-size:12px}
+ .theater{grid-template-columns:1fr}
+ .theater .stage{grid-row:2}
+}
+@media(max-width:1050px) and (orientation:landscape){
+ .coding{grid-template-columns:83px 20% minmax(0,1fr) 37%}
+ .brick{font-size:13px;padding-inline:7px}
+ .workspace4{padding:14px 8px}
+}
+
+.actor.flying {width:10%;margin-top:-9%;z-index:1}
+.actor.flying svg {animation:flap .44s ease-in-out alternate infinite}
+@keyframes flap{to{transform:scaleX(.65) translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.actor.flying svg{animation:none}}

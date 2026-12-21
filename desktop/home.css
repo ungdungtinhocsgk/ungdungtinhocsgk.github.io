@@ -607,3 +607,7 @@
   .folder-content { padding: 12px 18px; }
   .folder-description { margin: 4px 0 10px; }
 }
+.app-card--feature .grade-four {background:#e4f6ff;width:72px;height:72px}
+.grade-four img{width:77%;height:77%;pointer-events:none}
+[data-open=tin-hoc-lop-4] .folder-art .icon {color:#087861}
+@media (max-height:920px) {.app-card--feature .grade-four {width:56px;height:56px}}
