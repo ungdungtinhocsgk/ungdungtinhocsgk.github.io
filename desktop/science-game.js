@@ -1,6 +1,6 @@
 import { planets, animals, missionCrew, missionEquipment, stageLabels } from "./science-content.js?v=3";
 import { icon, character, part, rocket, planet, svg } from "./science-art.js";
-import { connectScienceDrag } from "./science-drag.js?v=3";
+import { connectScienceDrag } from "./science-drag.js?v=4";
 import { startFlight } from "./science-flight.js";
 
 const stage = document.querySelector("#science-stage");

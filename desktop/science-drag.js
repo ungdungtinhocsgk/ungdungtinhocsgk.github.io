@@ -3,6 +3,26 @@ import { bindMouseBookDrag } from "./mouse-book-drag.js?v=2";
 const dragDistance = 6;
 
 export function connectScienceDrag(stage, { onDrop, onTap }) {
+  // A touch drag can suppress the next synthesized click. Handle single taps
+  // on controls at touchend and cancel the browser's duplicate mouse events.
+  let tap = null;
+  stage.addEventListener("touchstart", event => {
+    const button = event.target.closest("button:not([data-piece])");
+    tap = button && event.touches.length === 1 ? { button, start:event.touches[0] } : null;
+  }, {passive:true});
+  stage.addEventListener("touchcancel", () => { tap = null; });
+  stage.addEventListener("touchend", event => {
+    const current = tap;
+    tap = null;
+    if (!current || event.touches.length || !event.cancelable) return;
+    const end = event.changedTouches[0];
+    const {button,start} = current;
+    if (Math.hypot(end.clientX-start.clientX, end.clientY-start.clientY) > 14) return;
+    if (!stage.contains(button)) return;
+    event.preventDefault();
+    button.click();
+  }, {passive:false});
+
   let pointer = null;
   let handledPress = null;
 

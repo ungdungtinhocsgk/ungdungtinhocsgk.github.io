@@ -442,3 +442,25 @@ h1 span+span b { color:#12b592; }
   .blueprint { height:39cqh; }
   .key button { font-size:2.1cqh; }
 }
+
+/* Keep the lesson's three windows on the train in both tablet orientations. */
+@media (min-width:600px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:1.65/1) {
+  h1 { top:4%; font-size:min(6.5cqw,9cqh); transform:translateX(-35%) rotate(-3deg); }
+  .train { height:min(55cqw,78cqh); top:auto; }
+}
+@media (min-width:600px) and (max-aspect-ratio:1/1) {
+  .passengers { display:none; }
+  h1 { top:14%; font-size:min(10.6cqw,9cqh); }
+  .train { top:auto; height:58cqw; bottom:12%; background-size:100% 100%; }
+  .track { top:88%; }
+  .port { top:50%; width:20.6cqw; }
+  .port.crew { left:37.05%; }
+  .port.water { left:61%; }
+  .port.animals { left:85.1%; }
+  .caption { font-size:1.8cqw; color:white; text-shadow:0 .1em #a12c65; }
+  .sky i { top:36%; }
+  .sky i:nth-child(2) { top:41%; }
+  .sky i:nth-child(3) { top:48%; }
+  .hills { top:40%; }
+  .map button { min-width:6.4cqw; }
+}
