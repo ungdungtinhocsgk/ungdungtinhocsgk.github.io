@@ -40,7 +40,10 @@ export function connectScienceDrag(stage, { onDrop, onTap }) {
       if (!pointer) return;
       if (!pointer.ghost && distance(event) >= dragDistance) {
         const ghost = document.createElement("div");
-        ghost.className = "science-drag-ghost";
+        ghost.className = "science-drag-ghost " + pointer.tile.className;
+        const { width, height } = pointer.tile.getBoundingClientRect();
+        ghost.style.width = width + "px";
+        ghost.style.height = height + "px";
         ghost.setAttribute("aria-hidden", "true");
         ghost.innerHTML = pointer.tile.innerHTML;
         stage.append(ghost);
@@ -48,7 +51,7 @@ export function connectScienceDrag(stage, { onDrop, onTap }) {
       }
       if (!pointer.ghost) return;
 
-      pointer.ghost.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -65%)`;
+      pointer.ghost.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
       const destination = getSlot(event);
       if (destination === pointer.destination) return;
       pointer.destination?.classList.remove("science-drop-hover");

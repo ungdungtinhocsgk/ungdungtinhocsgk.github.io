@@ -1,363 +1,329 @@
-import { i as randomFromSeed, r as shuffle, t as newSeed } from "../_astro/rng.B6OwoS1n.js";
-import { planets, animals, missionCrew, missionEquipment } from "./science-content.js?v=2";
-import { connectScienceDrag } from "./science-drag.js";
+import { planets, animals, missionCrew, missionEquipment, stageLabels } from "./science-content.js?v=3";
+import { icon, character, part, rocket, planet, svg } from "./science-art.js";
+import { connectScienceDrag } from "./science-drag.js?v=3";
+import { startFlight } from "./science-flight.js";
 
-const game = document.querySelector("#science-game");
 const stage = document.querySelector("#science-stage");
 const feedback = document.querySelector("#science-feedback");
-const animalPicker = document.querySelector("#animal-picker");
-const animalRows = { ladybug: 0, salmon: 50, turtle: 100, butterfly: 0, chicken: 50, frog: 100 };
-const flightLabels = ["Sang trái", "Bay thẳng", "Sang phải"];
-const arrows = ["←", "↑", "→"];
+const info = document.querySelector("#info");
+const games = {crew:"Hệ Mặt Trời", water:"Vòng tuần hoàn nước", animals:"Vòng đời động vật"};
+const names = ["Mercury","Venus","Earth","Mars","Jupiter","Saturn","Uranus","Neptune"];
+const animalRows = { butterfly:0, ladybug:0, frog:100, chicken:50, salmon:50, turtle:100 };
+let screen, pilot, species, selected, placed, pool, mistakes, flight, timer, hintTimer;
+let sound = true;
+let audio;
+let awards = {};
+try {
+  awards = JSON.parse(localStorage.getItem("science-awards-v1")) || {};
+} catch { /* Private browsing may limit storage. */ }
 
-let topic = "solar";
-let activity = "mission";
-let animal = "butterfly";
-let selected = 0;
-let selectedPiece = null;
-let pool = [];
-let placed = new Set();
-let misses = 0;
-let mission = newMission();
-
-function newMission() {
-  return { phase: "crew", crew: null, destination: null, route: [], lane: 1, checkpoint: 0, stars: 0, collisions: 0 };
-}
-
-function items() {
-  return topic === "solar" ? planets : animals[animal].stages;
-}
-
-function placementItems() {
-  return activity === "mission" ? missionEquipment : items();
-}
-
-function arrangementInOrder() {
-  return activity === "arrange" && topic === "solar";
-}
-
-function illustration(item) {
-  if (item.icon) return `<span class="science-equipment"><i class="icon" data-icon="${item.icon}" aria-hidden="true"></i></span>`;
-  if (topic === "solar") return `<span class="science-planet planet-${item.id}" aria-hidden="true"></span>`;
-  const column = animals[animal].stages.indexOf(item) * 100 / 3;
-  const additional = ["butterfly", "chicken", "frog"].includes(animal);
-  return `<span class="science-phase-photo${additional ? " science-phase-photo--extra" : ""}" aria-hidden="true"
-    style="--phase-column:${column}%;--animal-row:${animalRows[animal]}%"></span>`;
-}
-
-function tile(item, options = {}) {
-  const { piece = false, pressed, action = "" } = options;
-  return `<button class="science-tile" type="button" data-item="${item.id}"
-    ${action ? `data-action="${action}"` : ""}
-    ${piece ? "data-piece" : ""}
-    ${pressed === undefined ? "" : `aria-pressed="${pressed}"`}>
-    ${illustration(item)}
-    <span>${item.name}${action === "destination" && item.id === "venus" ? " (Kim tinh)" : ""}</span>
-  </button>`;
-}
-
-function fact(current, label) {
-  return `<article class="science-fact" aria-live="polite">
-    ${illustration(current)}
-    <span>${label}</span>
-    <h3>${current.name}${current.id === "venus" ? " (Kim tinh)" : ""}</h3>
-    <p>${current.detail}</p>
-  </article>`;
-}
-
-function renderExplore() {
-  const cards = items();
-  const label = topic === "solar" ? `Hành tinh thứ ${selected + 1} tính từ Mặt Trời` : `Giai đoạn ${selected + 1} · ${animals[animal].name}`;
-  stage.innerHTML = `
-    <div class="science-explore">
-      <div class="science-observation">
-        <h3>${topic === "solar" ? "Tám hành tinh" : "Các giai đoạn phát triển"}</h3>
-        <p>Chọn một thẻ để xem thông tin.</p>
-        <div class="science-tiles">${cards.map((item, index) => tile(item, { pressed: index === selected })).join("")}</div>
-      </div>
-      ${fact(cards[selected], label)}
-    </div>`;
-}
-
-function slot(item, index, ordered) {
-  const filled = placed.has(item.id);
-  const active = ordered ? index === placed.size : !filled;
-  const instruction = filled || !ordered ? item.name : active ? "Đặt thẻ ở đây" : "Đang chờ";
-  return `<li class="science-slot-cell">
-    <button type="button" class="science-slot" data-slot="${index}" data-current="${active}"
-      data-filled="${filled}" ${filled ? "disabled" : ""}>
-      <span class="science-slot-index">${index + 1}</span>
-      ${filled && !ordered ? illustration(item) : ""}
-      <span>${instruction}</span>
-    </button>
-  </li>`;
-}
-
-function assemblyPreview() {
-  return `<div class="science-probe-display" aria-hidden="true">
-    <div class="science-assembly-craft">
-      <span class="science-probe"></span>
-      ${missionEquipment.map(item => `<span class="science-part science-part-${item.id}" data-installed="${placed.has(item.id)}">${illustration(item)}</span>`).join("")}
-    </div>
-  </div>`;
-}
-
-function renderPlacement() {
-  const cards = placementItems();
-  const ordered = arrangementInOrder();
-  const built = activity === "mission";
-  const done = placed.size === cards.length;
-  const heading = built ? "Lắp tàu khảo sát"
-    : ordered ? "Xếp các hành tinh từ gần đến xa Mặt Trời"
-      : `Ghép hình vòng đời ${animals[animal].name.toLowerCase()}`;
-  const instruction = ordered
-    ? "Kéo thẻ vào ô đang sáng hoặc bấm vào thẻ để đặt vào ô đó."
-    : "Kéo mỗi thẻ vào ô tương ứng. Em cũng có thể bấm thẻ rồi bấm ô.";
-  const afterDone = built
-    ? '<button type="button" class="science-restart" data-action="destinations">Chọn hành tinh</button>'
-    : '<button type="button" class="science-restart" data-action="restart">Chơi lại</button>';
-  const result = built ? "Tàu đã có đủ thiết bị để khảo sát."
-    : ordered ? "Em đã xếp đúng cả tám hành tinh."
-      : "Em đã ghép đúng các giai đoạn. Hãy ghi thứ tự phát triển vào vở.";
-
-  stage.innerHTML = `
-    <div class="science-arrange${built ? " science-assembly" : ""}">
-      <div class="science-round-heading"><h3>${heading}</h3><span>Đã xong ${placed.size}/${cards.length}</span></div>
-      ${built ? assemblyPreview() : ""}
-      ${done ? `<p class="science-result">${result} · ${misses} lần chọn sai.</p>${afterDone}` : `<p>${instruction}</p>`}
-      <ol class="science-slots" aria-label="${built ? "Khe lắp thiết bị" : "Vị trí cần ghép"}">
-        ${cards.map((item, index) => slot(item, index, ordered)).join("")}
-      </ol>
-      ${!done ? `<div class="science-tiles" aria-label="Thẻ chưa đặt">
-        ${pool.filter(item => !placed.has(item.id)).map(item => tile(item, { piece: true, pressed: item.id === selectedPiece })).join("")}
-      </div>` : ""}
-    </div>`;
-}
-
-function drawMission() {
-  if (mission.phase === "assembly") return renderPlacement();
-  if (mission.phase === "crew") {
-    stage.innerHTML = `<div class="science-arrange">
-      <h3>Chọn người cùng khảo sát</h3>
-      <p>Mở chuyến đi bằng cách chọn một nhân vật.</p>
-      <div class="science-crew">
-        ${missionCrew.map(person => `<button class="science-tile science-crew-card" type="button" data-crew="${person.id}">
-          ${illustration(person)}<strong>${person.name}</strong><span>${person.role}</span>
-        </button>`).join("")}
-      </div>
-    </div>`;
-    return;
-  }
-  if (mission.phase === "destination") {
-    stage.innerHTML = `<div class="science-arrange">
-      <h3>Chọn hành tinh đến khảo sát</h3>
-      <p>Nếu đang làm bài theo sách, em hãy chọn Kim tinh (Sao Kim).</p>
-      <div class="science-tiles">${planets.map(planet => tile(planet, { action: "destination" })).join("")}</div>
-    </div>`;
-    return;
-  }
-  if (mission.phase === "flight") {
-    renderFlight();
-    return;
-  }
-  stage.innerHTML = `<div class="science-explore science-arrival">
-    <div class="science-observation">
-      <h3>Đã đến ${mission.destination.name}</h3>
-      <p>Cùng ${mission.crew.name}, em đã thu ${mission.stars}/${mission.route.length} sao và gặp ${mission.collisions} vật cản.</p>
-      <p>Quan sát hành tinh và ghi một đặc điểm em vừa học được vào vở.</p>
-      <button type="button" class="science-restart" data-action="destinations">Chọn hành tinh khác</button>
-      <button type="button" class="science-secondary" data-action="new-mission">Bắt đầu chuyến mới</button>
-    </div>
-    ${fact(mission.destination, "Kết quả khảo sát")}
-  </div>`;
-}
-
-function renderFlight() {
-  const leg = mission.route[mission.checkpoint];
-  const scenery = ["Trái", "Giữa", "Phải"];
-  stage.innerHTML = `<div class="science-arrange science-flight">
-    <div class="science-round-heading"><h3>Bay đến ${mission.destination.name}</h3><span>Còn ${mission.route.length - mission.checkpoint} trạm · ${mission.stars} sao</span></div>
-    <p>Bấm bên trái, giữa hoặc phải để đưa tàu tới trạm tiếp theo. Hãy thu sao và tránh vật cản.</p>
-    <div class="science-flight-map" aria-label="Tuyến bay kế tiếp">
-      ${scenery.map((name, lane) => {
-        const delta = lane - mission.lane;
-        const mark = lane === leg.star ? "star" : lane === leg.obstacle ? "obstacle" : "clear";
-        const label = mark === "star" ? "Có sao" : mark === "obstacle" ? "Vật cản" : "Đường trống";
-        return `<div class="science-flight-lane">
-          <span>${name}</span>
-          <button type="button" data-lane="${lane}" aria-label="${flightLabels[delta + 1] ?? name} · ${label}" ${Math.abs(delta) > 1 ? "disabled" : ""}>
-            <i data-mark="${mark}" aria-hidden="true">${mark === "star" ? "★" : mark === "obstacle" ? "◆" : "·"}</i>
-            ${label}
-          </button>
-          <div class="science-flight-position">
-            ${lane === mission.lane ? '<span class="science-probe" aria-label="Tàu ở làn này" role="img"></span>' : ""}
-          </div>
-        </div>`;
-      }).join("")}
-    </div>
-    <div class="science-flight-buttons" aria-label="Điều khiển">
-      ${arrows.map((arrow, index) => {
-        const lane = mission.lane + index - 1;
-        return `<button type="button" data-lane="${lane}" ${lane < 0 || lane > 2 ? "disabled" : ""}>${arrow} ${flightLabels[index]}</button>`;
-      }).join("")}
-    </div>
-  </div>`;
-}
-
-function startFlight(destination) {
-  const random = randomFromSeed(newSeed());
-  mission.destination = destination;
-  mission.route = Array.from({ length: 6 }, () => {
-    const star = Math.floor(random() * 3);
-    const obstacle = (star + (random() < .5 ? 1 : 2)) % 3;
-    return { star, obstacle };
+function tone(kind = "tap") {
+  if (!sound || !window.AudioContext) return;
+  audio ??= new AudioContext();
+  if (audio.state === "suspended") audio.resume();
+  const notes = {tap:[520], yes:[659,988], no:[290,200], win:[523,659,784,1047]};
+  notes[kind].forEach((hz,i) => {
+    const start = audio.currentTime + i*.105;
+    const oscillator = audio.createOscillator();
+    const volume = audio.createGain();
+    oscillator.frequency.value = hz;
+    volume.gain.setValueAtTime(.065,start);
+    volume.gain.exponentialRampToValueAtTime(.0001,start+.24);
+    oscillator.connect(volume).connect(audio.destination);
+    oscillator.start(start);
+    oscillator.stop(start+.25);
   });
-  mission.lane = 1;
-  mission.checkpoint = 0;
-  mission.stars = 0;
-  mission.collisions = 0;
-  mission.phase = "flight";
-  feedback.textContent = "";
-  drawMission();
-  stage.querySelector(".science-flight-buttons [data-lane='1']")?.focus({ preventScroll: true });
 }
 
-function advanceFlight(lane) {
-  if (mission.phase !== "flight" || Math.abs(lane - mission.lane) > 1 || lane < 0 || lane > 2) return;
-  const leg = mission.route[mission.checkpoint];
-  mission.lane = lane;
-  if (lane === leg.star) mission.stars++;
-  if (lane === leg.obstacle) mission.collisions++;
-  mission.checkpoint++;
-  const arrived = mission.checkpoint === mission.route.length;
-  if (arrived) mission.phase = "arrival";
-  drawMission();
-  const message = lane === leg.star ? "Em nhặt được một sao." : lane === leg.obstacle ? "Tàu gặp vật cản." : "Em đã đi qua trạm an toàn.";
-  feedback.textContent = arrived ? `${message} Tàu đã đến ${mission.destination.name}.` : message;
-  stage.querySelector(arrived ? ".science-restart" : `.science-flight-buttons [data-lane="${lane}"]`)?.focus({ preventScroll: true });
+function earn(id, stars) {
+  awards[id] = Math.max(awards[id] || 0, stars);
+  try { localStorage.setItem("science-awards-v1", JSON.stringify(awards)); } catch {}
+  tone("win");
 }
 
-function render() {
-  game.dataset.topic = topic;
-  game.querySelector("#science-topic-title").textContent = topic === "solar" ? "Hệ Mặt Trời" : "Vòng đời động vật";
-  animalPicker.hidden = topic !== "life";
-  for (const button of game.querySelectorAll("[data-topic-choice]")) {
-    button.setAttribute("aria-pressed", String(button.dataset.topicChoice === topic));
-  }
-  for (const button of game.querySelectorAll("[data-activity]")) {
-    button.hidden = button.dataset.activity === "mission" && topic !== "solar";
-    button.setAttribute("aria-pressed", String(button.dataset.activity === activity));
-  }
-  if (activity === "explore") renderExplore();
-  else if (activity === "mission") drawMission();
-  else renderPlacement();
+function hint(message = "", duration = 2300) {
+  clearTimeout(hintTimer);
+  feedback.textContent = message;
+  if (duration) hintTimer = setTimeout(() => feedback.textContent = "", duration);
 }
 
-function resetBoard() {
+function control(action, title, glyph, pos = "") {
+  return `<button class="round ${pos}" data-action="${action}" title="${title}" aria-label="${title}">${icon(glyph)}</button>`;
+}
+const back = action => control(action, "Quay lại", "back", "sw");
+const home = () => control("home", "Về đoàn tàu", "grid", "nw");
+const stars = count => `<span class="stars" aria-label="${count} trên 3 sao">${[1,2,3].map(i=>`<i class="${i<=count?"lit":""}">${icon("star")}</i>`).join("")}</span>`;
+const clouds = '<div class="sky"><i></i><i></i><i></i><i></i></div>';
+const spaceTitle = '<span class="neon">SPACE<br>MISSION</span>';
+
+function windowArt(key) {
+  if (key === "crew") return `${spaceTitle}${planet("mars")}${planet("saturn")}${icon("astronaut")}${planet("earth")}`;
+  if (key === "water") return icon("truck");
+  return `${icon("pupa")}${icon("larva")}${svg('<path d="M43 18Q74 16 85 48L74 43M85 48L89 37M52 83Q34 89 20 68L18 77M20 68L30 72" stroke="#fb604f" fill="none" stroke-width="4"/>')}`;
+}
+
+function train() {
+  return `${clouds}<div class="hills"></div>
+    <h1><span>Kids <b>Games</b></span> <span>Learning <b>Science</b></span></h1>
+    <div class="track"></div>
+    <div class="train">
+      ${Object.entries(games).map(([key,title]) => `<button class="port ${key}" data-action="${key}" aria-label="${key==="crew"?"Space Mission · ":""}${title}">
+        <span class="scene">${windowArt(key)}</span>${stars(awards[key] || 0)}<span class="caption">${title}</span></button>`).join("")}
+      <div class="passengers">${Object.entries(games).map(([key,title],i)=>`<button data-action="${key}" aria-label="${title}" tabindex="-1">${icon(["astronaut","drop","adult"][i])}</button>`).join("")}</div>
+    </div>
+    <div class="toolbar nw">
+      <a class="round" href="/#tin-hoc-lop-3" aria-label="Về thư mục Tin học lớp 3" title="Về thư mục Tin học lớp 3">${icon("exit")}</a>
+      ${control("sound", sound ? "Tắt âm thanh":"Bật âm thanh",sound ? "sound":"mute")}
+    </div>
+    <div class="toolbar ne">
+      ${control("rewards","Bảng nhãn dán khen thưởng","stickers")}
+      ${control("parents","Thông tin dành cho phụ huynh","parents")}
+    </div>`;
+}
+
+function crew() {
+  return `<h2>${spaceTitle}</h2><p class="prompt">Chọn nhân vật của em</p>${planet("earth")}
+    <div class="characters">${Object.entries(missionCrew).map(([id,name])=>`<button data-crew="${id}" aria-label="${name}">${character(id)}</button>`).join("")}</div>${back("home")}`;
+}
+
+function phaseArt(id, index) {
+  if (id === "butterfly") return icon(animals[id].stages[index].id);
+  const extra = ["chicken","frog"].includes(id);
+  return `<span class="photo ${extra?"extra":""}" style="background-position:${index*100/3}% ${animalRows[id]}%"></span>`;
+}
+function chooseAnimal() {
+  return `${clouds}<h2>Vòng đời động vật</h2>
+    <div class="choices">${Object.entries(animals).map(([id,animal])=>`<button data-animal="${id}">${phaseArt(id,3)}<span>${animal.name}</span></button>`).join("")}</div>${back("home")}`;
+}
+const water = [
+  {id:"evaporation",name:"Bay hơi",detail:"Mặt Trời làm nước ở ao, hồ, biển nóng lên và bay hơi."},
+  {id:"cloud",name:"Ngưng tụ",detail:"Hơi nước lên cao gặp lạnh, tạo thành các giọt nước nhỏ trong mây."},
+  {id:"rain",name:"Mưa",detail:"Các giọt nước lớn dần và rơi xuống tạo thành mưa."},
+  {id:"lake",name:"Tích tụ",detail:"Nước mưa chảy về sông, hồ và biển. Vòng tuần hoàn lại tiếp tục."}
+];
+const waterArt = [
+  '<path d="M6 79Q17 72 34 79T67 79T95 79V96H6" fill="#2fbaf2"/><path d="M22 63Q12 57 22 35M51 60Q41 46 52 17M80 63Q70 53 80 35M41 21L52 14L58 24" stroke="#3a89bf" stroke-width="6" fill="none"/>',
+  '<circle cx="63" cy="36" r="26" fill="#ffcd22"/>',
+  '<path d="M32 70L23 89M54 70L45 89M76 70L67 89" stroke="#2ba1df" stroke-width="7"/>',
+  '<path d="M2 61L31 18L56 52L73 28L97 61" fill="#73bf55"/><ellipse cx="50" cy="68" rx="48" ry="20" fill="#26b9ea"/><path d="M24 66H50M55 77H74" stroke="white" stroke-width="6"/>'
+].map((shape,i)=>svg(shape+([1,2].includes(i)?'<path d="M24 62A17 17 0 0 1 24 28A24 24 0 0 1 70 33A15 15 0 1 1 76 62Z" fill="white" stroke="#6eafd2" stroke-width="4"/>':"")));
+
+function pieces() {
+  if (screen==="assembly") return missionEquipment;
+  if (screen==="sort") return planets;
+  if (screen==="water") return water;
+  return animals[species].stages;
+}
+
+function picture(index, outline = false) {
+  const item = pieces()[index];
+  if (screen==="assembly") return part(item.id,outline);
+  if (screen==="sort") return planet(item.id);
+  if (screen==="water") return waterArt[index];
+  return phaseArt(species,index);
+}
+function tile(index, classes = "") {
+  const item = pieces()[index];
+  if (placed.has(index)) return '<span></span>';
+  return `<button data-piece data-item="${index}" aria-label="${item.name}" aria-pressed="false" class="${classes}">${picture(index)}</button>`;
+}
+function slot(index, classes = "", label = "") {
+  const done = placed.has(index);
+  return `<button data-slot="${index}" class="${classes}" aria-label="${pieces()[index].name}" ${done?"disabled":""}>
+    ${picture(index,!done)}${label}</button>`;
+}
+function assembly() {
+  return `${home()}<h2>Lắp ráp tên lửa</h2>
+    <p class="prompt">Kéo từng bộ phận vào đúng đường viền</p>
+    <div class="hangar">
+      ${missionEquipment.map(({id},i)=>tile(i,"part "+id)).join("")}
+      <div class="blueprint">${missionEquipment.map(({id},i)=>slot(i,"part "+id)).join("")}</div>
+    </div>${back("crew")}`;
+}
+
+function cycle() {
+  const wet = screen==="water";
+  const list = pieces();
+  const done = placed.size===4;
+  const labels = wet ? list.map(item=>item.name) : stageLabels[species];
+  const arrows = Array.from({length:4},(_,i)=>`<path transform="rotate(${90*i} 200 200)" d="M157 82Q200 67 243 82L232 66M243 82L222 88" stroke="#ef625d" stroke-width="7" fill="none"/>`).join("");
+  const caption = wet ? "Vòng tuần hoàn nước" : `Vòng đời của ${animals[species].name.toLowerCase()}`;
+  return `${clouds}<h2>${caption}</h2>
+    <p class="prompt">${done?"Em đã ghép đúng! Hãy ghi các giai đoạn vào vở.":"Kéo hình vào đúng vị trí trong vòng tròn"}</p>
+    ${done ? `<div class="prize">${icon(wet ? "drop" : "stickers")}${stars(Math.max(1,3-mistakes))}</div>` :
+      `<div class="tray">${pool.map(i=>tile(i)).join("")}</div>`}
+    <div class="cycle-map">${svg(arrows,"0 0 400 400")}
+      ${list.map((item,i)=>slot(i,"phase",`<span>${labels[i]}</span>`)).join("")}
+    </div>
+    <div class="key">${list.map((item,i)=>`<button data-fact="${i}"><b>${labels[i]}</b>${wet?"":` · ${item.name}`}</button>`).join("")}</div>
+    ${control("home","Thoát","grid","sw")}
+    ${wet ? "" : control("animals","Chọn loài động vật khác","next","se")}
+    ${done?control(screen,"Chơi lại","again","nw"):""}`;
+}
+
+const coordinates = [[59,48,4],[37,45,7],[62,65,5.5],[32,66,5],[76,52,12],[24,29,10],[14,72,8],[67,22,9]];
+function destination() {
+  return `<div class="cockpit">
+    <h2>Chọn hành tinh</h2>
+    <div class="map">
+    ${planets.map((_,i)=>`<i style="--orbit:${i}"></i>`).join("")}${planet("sun")}
+    ${planets.map((item,i)=>{
+      const [x,y,w] = coordinates[i];
+      return `<button data-planet="${i}" style="left:${x}%;top:${y}%;width:${w}%" aria-label="${item.name}">${planet(item.id)}<span>${item.name}</span></button>`;
+    }).join("")}</div>
+    <div class="console">${back("assembly")}${character(pilot)}${control("observe","Quan sát và xếp các hành tinh","book")}</div>
+    </div>${home()}`;
+}
+
+function observe() {
+  return `<h2>Quan sát Hệ Mặt Trời</h2>
+    <div class="atlas">${planets.map((item,i)=>`<button data-read="${i}">${planet(item.id)}${item.name}</button>`).join("")}</div>
+    <p class="readout" aria-live="polite">Chọn một hành tinh để đọc thông tin.</p>
+    ${back("destination")}<button class="pill" data-action="sort">Xếp các hành tinh</button>`;
+}
+function sort() {
+  return `<h2>Xếp các hành tinh</h2><p class="prompt">Từ gần đến xa Mặt Trời</p>
+    <div class="sorting">${planets.map((p,i)=>slot(i,"",`<span>${placed.has(i)?p.name:i+1}</span>`)).join("")}</div>
+    <div class="sorting tray">${pool.map(i=>tile(i)).join("")}</div>
+    ${back("destination")}${control("sort","Chơi lại","again","se")}`;
+}
+function arrive({index,score,hits}) {
+  const target = planets[index];
+  earn("crew", score>=6 ? 3 : score>=3 ? 2 : 1);
+  show("arrival", `<h2>Welcome to ${names[index]}</h2>
+    ${planet(target.id)}${rocket()}
+    <div class="notes"><h3>${target.name} · ★ ${score}</h3>
+    <p>Hành tinh thứ ${index+1} tính từ Mặt Trời. ${target.detail}</p>
+    <p>Em hãy ghi đặc điểm của ${target.name} vào vở.</p>
+    <button class="pill" data-action="destination">Chọn hành tinh khác</button></div>
+    ${home()}${back("destination")}<span class="pilot">${character(pilot)}${missionCrew[pilot]} · ${hits} lần va chạm</span>`);
+}
+function rewards() {
+  return `${clouds}<div class="hills"></div><h2>Bảng nhãn dán khen thưởng</h2>
+    <div class="badges">${Object.entries(games).map(([key,title],i)=>`<button data-action="${key}" class="${awards[key]?"earned":""}">
+      ${icon(["astronaut","drop","adult"][i])}${stars(awards[key] || 0)}${title}</button>`).join("")}</div>
+    <p class="prompt">Hoàn thành mỗi trò chơi để nhận nhãn dán.</p>${back("home")}`;
+}
+
+const views = {home:train, crew, assembly, destination, observe, sort, animals:chooseAnimal, life:cycle, water:cycle, rewards};
+function show(next, html) {
+  clearTimeout(timer);
+  flight?.stop();
+  flight = null;
   clearDrag();
-  selected = 0;
-  selectedPiece = null;
+  hint();
+  screen = next;
+  selected = null;
   placed = new Set();
-  misses = 0;
-  pool = shuffle(placementItems(), randomFromSeed(newSeed()));
-  feedback.textContent = "";
-  render();
+  mistakes = 0;
+  if (["life","water","sort"].includes(next)) {
+    pool = pieces().map((_,i)=>i);
+    for (let i=pool.length-1;i>0;i--) {
+      const j = Math.floor(Math.random()*(i+1));
+      [pool[i],pool[j]] = [pool[j],pool[i]];
+    }
+  }
+  stage.dataset.scene = next;
+  stage.className = ["crew","assembly","destination","observe","sort","flight","arrival"].includes(next)?"space":"day";
+  stage.innerHTML = html ?? views[next]();
+  stage.focus({preventScroll:true});
 }
 
-function place(id, position) {
-  const cards = placementItems();
-  if (activity === "explore" || (activity === "mission" && mission.phase !== "assembly")) return;
-  const card = cards.find(item => item.id === id);
-  const destination = cards[position];
-  if (!card || !destination || placed.has(card.id) || placed.has(destination.id)) return;
-  if (arrangementInOrder() && position !== placed.size) {
-    feedback.textContent = `Hãy điền ô số ${placed.size + 1} trước.`;
+function place(id, index) {
+  const from = Number(id);
+  if (placed.has(from)) return;
+  const list = pieces();
+  const interchangeable = screen==="assembly" && [0,2].includes(from) && [0,2].includes(index);
+  // The shuttle is mounted in front of the tank. Their drop zones overlap.
+  if (screen==="assembly" && from===1 && index===3) index=1;
+  if (stage.querySelector(`[data-slot="${index}"]`)?.disabled) return;
+  if (screen==="sort" && index!==placed.size) {
+    hint(`Hãy đặt vào ô số ${placed.size+1} trước.`);
     return;
   }
-  if (card !== destination) {
-    misses++;
-    feedback.textContent = `${card.name} chưa đúng ở ô số ${position + 1}. Em thử ô khác nhé.`;
+  if (from!==index && !interchangeable) {
+    mistakes++;
+    hint("Chưa khớp, em thử lại nhé!");
+    tone("no");
     return;
   }
-
-  placed.add(card.id);
-  selectedPiece = null;
-  renderPlacement();
-  feedback.textContent = placed.size === cards.length
-    ? `Hoàn thành ${placed.size}/${cards.length} thẻ.`
-    : `${card.name} đã vào đúng vị trí.`;
-  stage.querySelector(".science-tile, .science-restart")?.focus({ preventScroll: true });
+  hint();
+  tone("yes");
+  selected = null;
+  placed.add(from);
+  const slot = stage.querySelector(`[data-slot="${index}"]`);
+  slot.disabled = true;
+  if (screen==="assembly") slot.innerHTML = picture(index);
+  if (screen==="sort") slot.querySelector("span").textContent = list[index].name;
+  stage.querySelector(`[data-piece][data-item="${from}"]`).replaceWith(document.createElement("span"));
+  stage.querySelector("[data-piece][aria-pressed=true]")?.setAttribute("aria-pressed","false");
+  if (placed.size===list.length) {
+    if (screen==="assembly") {
+      tone("win");
+      timer = setTimeout(()=>show("destination"),850);
+    } else if (screen==="sort") {
+      hint("Chính xác! Em đã xếp đúng tám hành tinh.",0);
+      tone("win");
+    } else {
+      earn(screen==="life"?"animals":"water", Math.max(1,3-mistakes));
+      stage.innerHTML = cycle();
+    }
+  }
+}
+function tap(button) {
+  const id = button.dataset.item;
+  if (screen==="sort") return place(id,placed.size);
+  selected = selected===id ? null : id;
+  for (const piece of stage.querySelectorAll("[data-piece]")) {
+    piece.setAttribute("aria-pressed",String(piece.dataset.item===selected));
+  }
+  if (selected!==null) stage.querySelector("[data-slot]:not(:disabled)")?.focus({preventScroll:true});
 }
 
-function selectPiece(button) {
-  if (arrangementInOrder()) {
-    place(button.dataset.item, placed.size);
-    return;
-  }
-  const same = selectedPiece === button.dataset.item;
-  selectedPiece = same ? null : button.dataset.item;
-  for (const tile of stage.querySelectorAll("[data-piece]")) {
-    tile.setAttribute("aria-pressed", String(tile.dataset.item === selectedPiece));
-  }
-  feedback.textContent = same ? "Đã bỏ chọn thẻ." : `Đã chọn ${button.textContent.trim()}. Hãy bấm vào ô tương ứng.`;
-  if (!same) stage.querySelector("[data-slot]:not(:disabled)")?.focus({ preventScroll: true });
-}
-
-game.addEventListener("click", event => {
+stage.addEventListener("click", event=>{
   const button = event.target.closest("button");
-  if (!button || !game.contains(button)) return;
-
-  if (button.dataset.topicChoice && button.dataset.topicChoice !== topic) {
-    topic = button.dataset.topicChoice;
-    activity = topic === "solar" ? "mission" : "arrange";
-    mission = newMission();
-    resetBoard();
-  } else if (button.dataset.activity && button.dataset.activity !== activity) {
-    activity = button.dataset.activity;
-    mission = newMission();
-    resetBoard();
-  } else if (button.dataset.crew) {
-    mission.crew = missionCrew.find(person => person.id === button.dataset.crew);
-    mission.phase = "assembly";
-    resetBoard();
-    stage.querySelector("[data-piece]")?.focus({ preventScroll: true });
-  } else if (button.dataset.action === "destinations") {
-    mission.phase = "destination";
-    feedback.textContent = "";
-    drawMission();
-    stage.querySelector("[data-action='destination']")?.focus({ preventScroll: true });
-  } else if (button.dataset.action === "new-mission" || button.dataset.action === "restart") {
-    mission = newMission();
-    resetBoard();
-    stage.querySelector(".science-tile")?.focus({ preventScroll: true });
-  } else if (button.dataset.action === "destination") {
-    startFlight(planets.find(planet => planet.id === button.dataset.item));
-  } else if (button.dataset.lane !== undefined) {
-    advanceFlight(Number(button.dataset.lane));
-  } else if (button.dataset.slot !== undefined) {
-    if (selectedPiece) place(selectedPiece, Number(button.dataset.slot));
-    else feedback.textContent = "Chọn một thẻ trước, rồi bấm vào ô tương ứng.";
-  } else if (button.hasAttribute("data-piece")) {
-    selectPiece(button);
-  } else if (button.dataset.item && activity === "explore") {
-    selected = items().findIndex(item => item.id === button.dataset.item);
-    renderExplore();
-    stage.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+  if (!button || button.disabled) return;
+  const {action,crew,planet,animal,slot,fact} = button.dataset;
+  if (action==="sound") {
+    sound = !sound;
+    button.innerHTML = icon(sound?"sound":"mute");
+    button.ariaLabel = button.title = sound?"Tắt âm thanh":"Bật âm thanh";
+    tone();
+    return;
+  }
+  if (button.dataset.read!==undefined) {
+    const index = Number(button.dataset.read);
+    stage.querySelector(".readout").textContent = `${planets[index].name} · Hành tinh thứ ${index+1} tính từ Mặt Trời. ${planets[index].detail}`;
+    return;
+  }
+  if (action==="parents") return info.showModal();
+  if (action==="pause") return flight.toggle();
+  if (button.hasAttribute("data-piece")) return tap(button);
+  if (slot!==undefined) {
+    if (selected!==null) place(selected,Number(slot));
+    else hint("Hãy chọn hình trước.");
+    return;
+  }
+  if (fact!==undefined) return hint(pieces()[fact].detail,5500);
+  if (button.hasAttribute("data-steer")) return;
+  tone();
+  if (crew) {
+    pilot = crew;
+    show("assembly");
+  } else if (animal) {
+    species = animal;
+    show("life");
+  } else if (planet!==undefined) {
+    show("flight",home()+control("pause","Tạm dừng","pause","ne")+back("destination"));
+    flight = startFlight(stage,Number(planet),{arrive,tone,control});
+  } else if (views[action]) show(action);
+});
+document.addEventListener("keydown",e=>{
+  if (info.open) return;
+  if (e.key==="Escape" && screen!=="home") {
+    e.preventDefault();
+    show("home");
   }
 });
-
-game.addEventListener("keydown", event => {
-  if (activity !== "mission" || mission.phase !== "flight") return;
-  const direction = ["ArrowLeft", "ArrowUp", "ArrowRight"].indexOf(event.key);
-  if (direction < 0) return;
-  event.preventDefault();
-  advanceFlight(mission.lane + direction - 1);
-});
-
-animalPicker.addEventListener("change", event => {
-  animal = event.target.value;
-  resetBoard();
-});
-
-const clearDrag = connectScienceDrag(stage, { onDrop: place, onTap: selectPiece });
-resetBoard();
+const clearDrag = connectScienceDrag(stage,{onDrop:place,onTap:tap});
+show("home");

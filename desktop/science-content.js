@@ -3,14 +3,14 @@ function card(id, name, detail) {
 }
 
 export const planets = [
-  card("mercury", "Sao Thủy", "Hành tinh nhỏ nhất và ở gần Mặt Trời nhất."),
-  card("venus", "Sao Kim", "Lớp khí quyển dày giữ nhiệt, khiến Sao Kim nóng nhất trong tám hành tinh."),
+  card("mercury", "Thủy tinh", "Hành tinh nhỏ nhất và ở gần Mặt Trời nhất."),
+  card("venus", "Kim tinh", "Lớp khí quyển dày giữ nhiệt, khiến Sao Kim nóng nhất trong tám hành tinh."),
   card("earth", "Trái Đất", "Nơi chúng ta sống. Nước bao phủ phần lớn bề mặt Trái Đất."),
-  card("mars", "Sao Hỏa", "Bụi đá chứa ôxít sắt tạo nên sắc đỏ của Sao Hỏa."),
-  card("jupiter", "Sao Mộc", "Hành tinh lớn nhất. Vết Đỏ Lớn là một cơn bão khổng lồ."),
-  card("saturn", "Sao Thổ", "Vành đai sáng xung quanh hành tinh gồm nhiều mảnh băng và đá."),
-  card("uranus", "Sao Thiên Vương", "Trục quay nghiêng nhiều đến mức hành tinh dường như quay nằm ngang."),
-  card("neptune", "Sao Hải Vương", "Ở xa Mặt Trời nhất trong tám hành tinh và có những cơn gió rất mạnh."),
+  card("mars", "Hỏa tinh", "Bụi đá chứa ôxít sắt tạo nên sắc đỏ của Sao Hỏa."),
+  card("jupiter", "Mộc tinh", "Hành tinh lớn nhất. Vết Đỏ Lớn là một cơn bão khổng lồ."),
+  card("saturn", "Thổ tinh", "Vành đai sáng xung quanh hành tinh gồm nhiều mảnh băng và đá."),
+  card("uranus", "Thiên Vương tinh", "Trục quay nghiêng nhiều đến mức hành tinh dường như quay nằm ngang."),
+  card("neptune", "Hải Vương tinh", "Ở xa Mặt Trời nhất trong tám hành tinh và có những cơn gió rất mạnh."),
 ];
 
 export const animals = {
@@ -70,13 +70,19 @@ export const animals = {
   },
 };
 
-export const missionCrew = [
-  { id: "mai", name: "Mai", icon: "scan", role: "Quan sát và chụp ảnh" },
-  { id: "lam", name: "Lâm", icon: "layers", role: "Theo dõi đường bay" },
+export const missionCrew = { lam: "Lâm", cat: "Mèo Mi", mai: "Mai" };
+export const missionEquipment = [
+  { id: "left", name: "Tên lửa đẩy" },
+  { id: "tank", name: "Bình nhiên liệu" },
+  { id: "right", name: "Tên lửa đẩy" },
+  { id: "shuttle", name: "Tàu con thoi" },
 ];
 
-export const missionEquipment = [
-  { ...card("camera", "Máy ảnh", "Chụp ảnh hành tinh."), icon: "scan" },
-  { ...card("antenna", "Ăng-ten", "Gửi dữ liệu về Trái Đất."), icon: "monitor" },
-  { ...card("power", "Pin Mặt Trời", "Cấp điện cho thiết bị."), icon: "squares" },
-];
+export const stageLabels = {
+  butterfly: ["Eggs", "Caterpillar", "Pupa", "Butterfly"],
+  ladybug: ["Eggs", "Larva", "Pupa", "Ladybug"],
+  chicken: ["Egg", "Hatchling", "Chick", "Chicken"],
+  salmon: ["Eggs", "Alevin", "Fry", "Salmon"],
+  turtle: ["Eggs", "Hatchling", "Juvenile", "Sea turtle"],
+  frog: ["Eggs", "Tadpole", "Froglet", "Frog"],
+};
